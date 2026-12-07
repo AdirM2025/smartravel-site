@@ -1,0 +1,637 @@
+<title>SmarTravel Budapest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@700;800&display=swap">
+<style>
+/* Layout: one trip told by scrolling. Full-bleed photos carry it; white
+   space, one clock and one orange line between them. Light only, like the app. */
+:root{
+  --paper:#fff; --mist:#F3F1F7; --ink:#101418; --ink-2:#525C69; --line:#E6E4EC;
+  --accent:#FF3500; --accent-ink:#B92700; --dusk:#0A1C3C;
+  --display:Rubik,"Arial Hebrew",Arial,sans-serif; --body:Assistant,"Arial Hebrew",Arial,sans-serif;
+  --gut-l:max(20px,env(safe-area-inset-left,0px)); --gut-r:max(20px,env(safe-area-inset-right,0px));
+}
+@media (min-width:900px){:root{--gut-l:max(64px,env(safe-area-inset-left,0px));--gut-r:max(64px,env(safe-area-inset-right,0px))}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.play,.poster img{transition:none}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;direction:rtl;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}
+.wrap{padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:18px;background:var(--accent);color:#fff;font:700 19px var(--body);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-3px)}
+.big{font-size:clamp(44px,8vw,124px)}
+.mid{font-size:clamp(38px,5.6vw,86px)}
+.lead{font-size:clamp(19px,1.9vw,27px);line-height:1.4;color:var(--ink-2);text-wrap:pretty}
+picture,picture img{display:block}
+.cr{position:absolute;font:400 12px/1.3 var(--body);color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.65);z-index:5}
+
+/* top bar */
+/* stays at the top of the page and scrolls away with it */
+.top{position:absolute;z-index:50;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;direction:ltr;font:800 18px var(--display);letter-spacing:-.02em;text-decoration:none;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px;padding:7px 14px 7px 7px}
+.logo img{width:34px;height:34px;border-radius:10px}
+.top .btn{min-height:48px;padding:0 18px;font-size:16px;border-radius:16px}
+
+/* 1 opening */
+.hero{position:relative}
+.hero .pin{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 60%;transform-origin:50% 0}
+.hero picture{position:absolute;inset:0}
+.hero .say{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + clamp(92px,13svh,150px));right:0;left:0}
+.hero .say p{margin-top:16px;max-width:25em;color:#262C36;font-size:clamp(19px,1.8vw,26px);line-height:1.35}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ln>span{display:block}
+.hero .go{position:absolute;z-index:2;bottom:max(34px,env(safe-area-inset-bottom,0px));right:0;left:0;display:flex;gap:12px;flex-wrap:wrap}
+.btn.w{background:rgba(255,255,255,.94);color:var(--ink)}
+.hero .cr{left:var(--gut-l);bottom:10px}
+.js .hero{height:190svh}
+.js .hero .pin{position:sticky;top:0}
+.js .hero .ln>span{animation:rise 1.25s cubic-bezier(.16,1,.3,1) backwards}
+.js .hero .ln:nth-child(2)>span{animation-delay:.14s}
+@keyframes rise{from{transform:translateY(115%)}}
+
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .hero h1{font-size:min(6.3vw,11svh);display:flex;gap:.26em;flex-wrap:wrap}
+  .hero .say p{max-width:none}
+  .end h2{font-size:min(6.3vw,11svh)}
+  .end h2 br{display:none}
+}
+
+/* 2 the sentence */
+.words{padding-block:clamp(90px,17vw,230px)}
+.words p{font:800 clamp(34px,5.7vw,88px)/1.17 var(--display);letter-spacing:-.035em;max-width:17em;text-wrap:pretty}
+.words i{font-style:normal}
+
+/* 3 the phone: what is in it are pictures of the app itself */
+.app{background:linear-gradient(180deg,#fff 0%,#EEE9F6 18%,#F7E6E4 82%,#fff 100%)}
+.app.b{background:linear-gradient(180deg,#fff 0%,#E9F1F4 18%,#EEE9F6 82%,#fff 100%)}
+.app .pin{display:grid;gap:40px;justify-items:center;padding-block:70px;position:relative}
+.steps{display:grid;gap:26px;width:100%}
+.step small{display:block;font:700 clamp(17px,1.5vw,21px) var(--body);color:var(--accent-ink);margin-bottom:4px}
+.step p{margin-top:10px;max-width:21em}
+.step svg{width:1em;height:1em;vertical-align:-.12em;margin-left:.14em}
+.device{position:relative;width:calc(660px*var(--s,.46));height:calc(1391px*var(--s,.46));flex:none}
+.phone{position:absolute;top:0;left:0;width:660px;height:1391px;transform-origin:0 0;transform:scale(var(--s,.46))}
+.body3{position:absolute;inset:0;border-radius:100px;background:#0D1014;padding:17px;box-shadow:0 70px 130px rgba(40,26,60,.3),0 16px 36px rgba(40,26,60,.18),inset 0 0 0 3px #39414B}
+.scr{position:relative;width:626px;height:1357px;border-radius:84px;overflow:hidden;background:#fff}
+.isl{position:absolute;top:19px;left:50%;width:176px;height:50px;margin-left:-88px;border-radius:30px;background:#0D1014;z-index:90}
+.sbar{position:absolute;z-index:89;top:25px;left:0;right:0;height:40px;direction:ltr;font:700 28px/36px var(--display);color:var(--ink)}
+.sbar b{position:absolute;left:60px}
+.sbar svg{position:absolute;right:48px;top:6px;height:25px}
+.sbar.lt{color:#fff}
+.hbar{position:absolute;z-index:89;bottom:12px;left:50%;width:220px;height:8px;margin-left:-110px;border-radius:8px;background:#101418}
+.ap,.ap .w{position:absolute;overflow:hidden}
+.ap{inset:0;background:#fff}
+.ap .w{left:0;right:0}
+.ap img{position:absolute;left:0;width:626px;max-width:none}
+.ap .roll{position:absolute;inset:0}
+.ring{position:absolute;border:6px solid var(--accent);border-radius:99px;box-shadow:0 10px 30px rgba(255,53,0,.3);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.16,1,.3,1);transform:scale(1.25)}
+.ring.sq{border-radius:28px}
+.ring.r2{border-radius:20px}
+.ring.on{opacity:1;transform:none}
+.sim{font-size:14px;color:var(--ink-2)}
+html:not(.js) .ap:not(.rest){display:none}
+.js .app{height:calc(var(--len)*1svh)}
+.js .app .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;padding-block:calc(env(safe-area-inset-top,0px) + 74px) 14px;gap:10px;align-content:start;perspective:2200px}
+.js .steps{display:block;position:relative;height:clamp(128px,20svh,178px);text-align:center}
+.js .step{position:absolute;inset:0;transition:opacity .3s,transform .55s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(30px)}
+.js .step.on{opacity:1;transform:none}
+.js .step.past{transform:translateY(-30px)}
+.js .step p{margin-inline:auto;margin-top:4px;line-height:1.3}
+.js .step .mid{font-size:clamp(29px,8vw,44px)}
+.js .sim{position:absolute;bottom:5px}
+/* the bar that fills as the finger moves: every scroll shows something */
+.segs{display:none}
+.js .segs{display:flex;gap:6px;position:absolute;bottom:0;left:50%;width:min(240px,62vw);transform:translateX(-50%)}
+.segs i{flex:var(--w) 1 0;height:5px;border-radius:5px;background:rgba(16,20,24,.13);overflow:hidden}
+.segs b{display:block;height:100%;background:var(--accent);transform-origin:right;transform:scaleX(0)}
+@media (min-width:900px){
+  .app .pin{grid-template-columns:1fr auto;align-items:center}
+  .js .app .pin{grid-template-columns:1.1fr 1fr;align-content:center;padding-block:40px;gap:40px}
+  .js .app.b .device{order:-1}
+  .js .steps{height:420px;text-align:start}
+  .js .step{display:flex;flex-direction:column;justify-content:center}
+  .js .step .mid{font-size:clamp(50px,5.6vw,92px)}
+  .js .step p{margin-inline:0;margin-top:20px}
+  .js .segs{left:auto;right:0;transform:none;width:300px;bottom:30px}
+}
+
+/* more of the app */
+.gal{padding-block:clamp(70px,9vw,140px) 0}
+.gal .rail{gap:34px;padding-top:34px;padding-bottom:60px}
+.gfig{flex:none;margin:0;scroll-snap-align:start;--s:.42}
+.gfig figcaption{font:700 24px var(--display);letter-spacing:-.02em;margin-top:22px}
+.gfig p{color:var(--ink-2);max-width:270px}
+@media (min-width:900px){.gfig{--s:.5}.gal .rail{justify-content:space-between}}
+
+/* 4 the trip */
+.trip-in{padding-block:clamp(70px,10vw,150px) clamp(36px,5vw,70px);display:grid;gap:18px}
+.skip{font-weight:700;color:var(--accent-ink);justify-self:start;padding-block:8px}
+.scene{isolation:isolate;position:relative;height:92svh;min-height:520px;overflow:hidden;color:#fff;background:#223}
+.scene picture{position:absolute;inset:0}
+.scene img{width:100%;height:100%;object-fit:cover}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,11,14,.36),transparent 20%,transparent 46%,rgba(8,11,14,.34) 64%,rgba(8,11,14,.84))}
+.scene .txt{position:absolute;z-index:3;right:0;left:0;bottom:clamp(30px,6svh,70px)}
+.scene time{display:block;font:800 clamp(84px,15vw,230px)/.95 var(--display);letter-spacing:-.045em;direction:ltr;text-align:right}
+.scene .day{font-weight:700;font-size:clamp(18px,1.6vw,23px)}
+.scene h3{font-size:clamp(42px,6.6vw,104px)}
+.scene p{font-size:clamp(19px,1.9vw,28px);margin-top:8px}
+.scene .leg{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:16px;font:700 clamp(18px,1.7vw,24px) var(--body)}
+.scene .leg span{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:99px;padding:8px 18px 8px 20px}
+.scene .leg svg{width:30px;height:30px}
+.js .scene .leg span{opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}
+.js .scene.on .leg span{opacity:1;transform:none;transition:opacity .5s .6s,transform .7s cubic-bezier(.16,1,.3,1) .6s}
+.scene .cr{left:var(--gut-l);bottom:10px}
+.hud{display:none}
+.js .trip{height:calc(var(--n)*112svh)}
+.js .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:#223}
+.js .scene{position:absolute;inset:0;height:auto;min-height:0;visibility:hidden}
+.js .scene time{visibility:hidden}
+.js .scene .txt .ln>span{transform:translateY(118%);transition:transform .34s cubic-bezier(.6,0,.9,.4)}
+.js .scene.on .txt .ln>span{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1) calc(.06s + var(--d)*.09s)}
+.js .hud{display:block;position:absolute;inset:0;z-index:20;color:#fff;pointer-events:none}
+.bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 76px);right:var(--gut-r);left:var(--gut-l);display:flex;gap:7px}
+.bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.4);overflow:hidden}
+.bars b{display:block;height:100%;background:#fff;transform-origin:right;transform:scaleX(0)}
+.clock{position:absolute;right:var(--gut-r);display:flex;direction:ltr;font:800 clamp(84px,15vw,230px)/.95 var(--display);letter-spacing:0}
+.clock .d{height:.95em;width:.605em;overflow:hidden}
+.clock .d div{transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.clock .d span{display:block;height:.95em;text-align:center}
+.clock .c{width:.28em;text-align:center;position:relative;top:-.06em}
+
+/* 5 the map */
+.mapsec{background:#EDF2EE;overflow:clip}
+.mapsec .pin{display:grid;gap:20px;padding-block:80px 40px}
+.mapsec svg{width:100%;height:auto;display:block;overflow:visible}
+.mapsec .pin>div:first-child{position:relative;z-index:2}
+.mapsec .mwrap{position:relative;min-width:0}
+.js .mapsec{height:290svh}
+.js .mapsec .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;padding-block:calc(env(safe-area-inset-top,0px) + 84px) 20px;grid-template-rows:auto 1fr;gap:6px}
+.js .mapsec .mwrap{min-height:0}
+.js .mapsec svg{position:absolute;inset:0;width:100%;height:100%}
+.places{display:none;list-style:none;margin:26px 0 0;padding:0}
+.places li{display:flex;gap:16px;align-items:center;padding:11px 0;border-top:1px solid #D5DFD8;font:700 22px var(--display);transition:opacity .5s}
+.places b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:17px}
+.js .places li{opacity:.28}.js .places li.on{opacity:1}
+@media (min-width:900px){
+  .js .mapsec .pin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr;align-items:center;gap:40px;padding-block:80px 30px}
+  .js .mapsec .mwrap{height:100%}
+  .places{display:block}
+}
+
+.mbar{display:none}
+.js .mbar{display:flex;gap:6px;margin-top:18px;width:min(320px,78%)}
+.mbar i{flex:1;height:6px;border-radius:6px;background:rgba(16,20,24,.13);overflow:hidden}
+.mbar b{display:block;height:100%;background:var(--accent);transform-origin:right;transform:scaleX(0)}
+.cta{padding-block:clamp(80px,10vw,150px) clamp(40px,6vw,80px);display:grid;gap:22px;justify-items:start}
+.cta .lead{max-width:26em}
+.back{font-weight:700;color:var(--accent-ink);justify-self:start;padding-block:8px;text-decoration:none}
+
+/* 6 the film */
+.film{padding-block:clamp(80px,12vw,180px);display:grid;gap:40px;justify-items:center;text-align:center}
+.film .lead{margin-top:16px}
+.player{position:relative;width:min(400px,100%);aspect-ratio:9/16;max-width:100%;border-radius:40px;overflow:hidden;background:#D9D3E4;box-shadow:0 50px 110px rgba(50,30,80,.28)}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);cursor:pointer;box-shadow:0 18px 50px rgba(120,25,0,.42);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.play:hover{transform:scale(1.08)}
+.play:after{content:"";position:absolute;left:41px;top:31px;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent}
+@media (min-width:900px){.film{grid-template-columns:1.1fr 1fr;align-items:center;text-align:start}.film .player{width:430px}}
+
+/* 7 before flying */
+.before{padding-block:20px clamp(80px,10vw,150px)}
+.before .lead{margin-top:14px}
+.offer{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding-block:clamp(24px,3vw,42px);border-bottom:1px solid var(--line)}
+.offer:first-of-type{border-top:1px solid var(--line);margin-top:40px}
+.offer h3{font-size:clamp(28px,4vw,60px)}
+.offer span{font:700 clamp(18px,2vw,28px) var(--display);color:var(--accent-ink);direction:ltr}
+.offer p{grid-column:1/-1;color:var(--ink-2);font-size:clamp(18px,1.6vw,22px)}
+
+/* 8 more trips */
+.more-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.more-h h2{font-size:clamp(30px,4.8vw,70px)}
+.arrows{display:flex;gap:10px;flex:none}
+.arrows button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut-r);padding-bottom:22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.poster{position:relative;flex:none;width:min(78vw,430px);aspect-ratio:3/4.3;border-radius:34px;overflow:hidden;scroll-snap-align:start;color:#fff;text-decoration:none;background:#334}
+.poster img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.poster:hover img{transform:scale(1.06)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,11,14,.2),transparent 30%,transparent 50%,rgba(8,11,14,.8))}
+.poster div{position:absolute;z-index:2;right:26px;left:26px;bottom:24px}
+.poster h3{font-size:clamp(38px,4vw,58px)}
+.poster .cr{left:20px;top:18px}
+
+/* 9 the end */
+.end{position:relative;margin-top:clamp(80px,10vw,150px);min-height:min(100svh,1000px);color:#fff;overflow:hidden;background:var(--dusk);display:flex;flex-direction:column;justify-content:space-between}
+.end picture{position:absolute;inset:-9% 0}
+.end picture img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.end:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,18,42,.6),transparent 48%,rgba(6,18,42,.2) 70%,rgba(6,18,42,.78))}
+.end>div{position:relative;z-index:2;text-align:center}
+.end .a{padding-top:clamp(80px,12svh,140px)}
+.end .b{padding-bottom:clamp(60px,9svh,100px);display:grid;gap:16px;justify-items:center}
+.end .a p{margin:18px auto 0;max-width:30em;font-size:clamp(19px,1.8vw,24px);line-height:1.4;opacity:.92;text-wrap:balance}
+/* the waiting list */
+.join{width:min(460px,100%);background:#fff;color:var(--ink);border-radius:30px;padding:26px 24px 22px;text-align:start;box-shadow:0 40px 90px rgba(0,0,0,.35);display:grid;gap:16px}
+.join h3{font-size:30px;letter-spacing:-.02em}
+.join label,.join legend{display:block;font-weight:700;font-size:17px;margin-bottom:6px;padding:0}
+.join fieldset{border:0;margin:0;padding:0;min-width:0}
+.join input[type=text],.join input[type=email]{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:16px;padding:0 16px;font:400 18px var(--body);color:var(--ink);background:var(--mist)}
+.join input[type=email]{direction:ltr;text-align:right}
+.join input:focus{outline:none;border-color:var(--accent);background:#fff}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick label{margin:0;font-weight:600;font-size:17px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pick input:checked+span{border-color:var(--accent);background:#FFF1EC;color:var(--accent-ink)}
+.pick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.join .btn{width:100%}
+.join .err{color:var(--accent-ink);font-weight:700;font-size:16px;min-height:0}
+.join .fine{font-size:14px;color:var(--ink-2);line-height:1.4}
+.done{width:min(460px,100%);background:#fff;color:var(--ink);border-radius:30px;padding:30px 24px;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.done h3{font-size:34px}
+.done p{margin-top:8px;color:var(--ink-2);font-size:19px}
+.js .join,.js .done{animation:pop .6s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.end .cr{position:absolute;left:var(--gut-l);bottom:12px;text-align:left}
+footer{padding-block:44px;font-size:15px;color:var(--ink-2);display:grid;gap:12px}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink);padding-block:8px}
+footer ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+footer li{direction:ltr;text-align:right;overflow-wrap:anywhere}
+</style>
+
+<header class="top"><a class="logo" href="#start"><img src="img/icon.png" alt="">SmarTravel</a><a class="btn" href="#join" id="joint">לרשימת ההמתנה</a></header>
+
+<main id="home">
+<section class="hero" id="start"><div class="pin">
+  <div class="ph"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero-t.webp"><img src="img/hero-w.webp" alt="" loading="eager" decoding="async"></picture></div>
+  <div class="say wrap"><h1 class="big"><span class="ln"><span>אתם אורזים.</span></span><span class="ln"><span>אנחנו מתכננים.</span></span></h1><p>עונים על כמה שאלות, ומקבלים טיול שלם, יום אחרי יום: מה רואים, איפה אוכלים, איך עוברים ממקום למקום וכמה זה יעלה.</p></div>
+  <div class="go wrap"><a class="btn" href="#how">איך זה עובד</a><a class="btn w" href="#film">לצפות בסרטון</a></div>
+  <span class="cr">צילום: <bdi>a.canvas.of.light · CC BY 2.0</bdi></span>
+</div></section>
+
+<section class="words wrap"><p>בלי עשרים טאבים פתוחים, בלי לשאול בקבוצות ובלי אקסל. מספרים מה אתם אוהבים, ומקבלים טיול שנבנה סביבכם, מהבוקר הראשון ועד הערב האחרון.</p></section>
+
+<section class="app" id="how" style="--len:760" data-app="quiz"><div class="pin wrap">
+  <div class="steps"><div class="step on"><small>שלב 1 מתוך 9</small><h2 class="mid">לאן טסים?</h2><p class="lead">עיר אחת או כמה ברצף. ומה הסיפור? ירח דבש, משפחה או חבר׳ה.</p></div><div class="step"><small>שלב 2 מתוך 9</small><h2 class="mid">כבר יש טיסות?</h2><p class="lead">מוסיפים אותן, והיום הראשון מתחיל בדיוק כשנוחתים.</p></div><div class="step"><small>שלב 3 מתוך 9</small><h2 class="mid">מתי יוצאים?</h2><p class="lead">תאריכים מדויקים או גמישים, ומתי הכי שווה לטוס.</p></div><div class="step"><small>שלב 4 מתוך 9</small><h2 class="mid">עם מי טסים?</h2><p class="lead">זוג, משפחה עם ילדים או חבר׳ה. כל אחד מקבל טיול אחר.</p></div><div class="step"><small>שלב 5 מתוך 9</small><h2 class="mid">באיזה קצב?</h2><p class="lead">מבטן־גב ועד לחרוש את העיר. אתם קובעים.</p></div><div class="step"><small>שלב 6 מתוך 9</small><h2 class="mid">מה מדליק אתכם?</h2><p class="lead">היסטוריה, אוכל, טבע או חיי לילה. המסלול נבנה סביב זה.</p></div><div class="step"><small>שלב 7 מתוך 9</small><h2 class="mid">בלי פשרות</h2><p class="lead">שבת, כשרות, תפילות, נגישות ואלרגיות. הכול נכנס לתכנון.</p></div><div class="step"><small>שלב 8 מתוך 9</small><h2 class="mid">איפה ישנים?</h2><p class="lead">מלון, דירה או וילה, בתקציב שמתאים לכם.</p></div><div class="step"><small>שלב 9 מתוך 9</small><h2 class="mid">כמה זה יעלה?</h2><p class="lead">עוד לפני שמזמינים: טיסות, לינה, אוכל ואטרקציות.</p></div></div>
+  <div class="device" aria-hidden="true"><div class="phone"><div class="body3"><div class="scr"><div class="ap" data-n="q1a" data-max="333"><div class="w" style="top:173.6px;height:1060.9px"><div class="roll"><img src="app/q1a.webp" alt="" style="top:-173.6px" decoding="async"><div style="position:absolute;top:-173.6px;left:0"></div></div></div><div class="w" style="top:0;height:173.6px"><img src="app/q1a.webp" alt="" style="top:0" decoding="async"></div><div class="w" style="bottom:0;height:122.7px"><img src="app/q1a.webp" alt="" style="bottom:0" decoding="async"></div></div><div class="ap" data-n="q1b" data-max="596"><div class="w" style="top:173.6px;height:1060.9px"><div class="roll"><img src="app/q1b.webp" alt="" style="top:-173.6px" decoding="async"><div style="position:absolute;top:-173.6px;left:0"><i class="ring" data-s="0" data-a="0.62" style="left:30.3px;top:603.7px;width:567.1px;height:86.0px"></i><i class="ring r2" data-s="0" data-a="0.8" style="left:78.1px;top:1199.4px;width:168.8px;height:200.7px"></i></div></div></div><div class="w" style="top:0;height:173.6px"><img src="app/q1b.webp" alt="" style="top:0" decoding="async"></div><div class="w" style="bottom:0;height:122.7px"><img src="app/q1b.webp" alt="" style="bottom:0" decoding="async"></div></div><div class="ap" data-n="q2" data-max="0"><img src="app/q2.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="1" data-a="0.38" style="left:30.3px;top:342.5px;width:567.1px;height:280.3px"></i><i class="ring r2" data-s="1" data-a="0.64" style="left:30.3px;top:634.0px;width:567.1px;height:278.8px"></i></div><div class="ap" data-n="q3" data-max="0"><img src="app/q3.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="2" data-a="0.38" style="left:35.0px;top:481.0px;width:563.9px;height:109.9px"></i><i class="ring r2" data-s="2" data-a="0.64" style="left:35.0px;top:653.1px;width:563.9px;height:95.6px"></i></div><div class="ap" data-n="q4a" data-max="0"><img src="app/q4a.webp" alt="" style="top:0" decoding="async"></div><div class="ap" data-n="q4b" data-max="0"><img src="app/q4b.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="3" data-a="0.62" style="left:30.3px;top:418.9px;width:567.1px;height:117.9px"></i></div><div class="ap" data-n="q5a" data-max="0"><img src="app/q5a.webp" alt="" style="top:0" decoding="async"></div><div class="ap" data-n="q5b" data-max="0"><img src="app/q5b.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="4" data-a="0.62" style="left:31.9px;top:522.5px;width:563.9px;height:111.5px"></i><i class="ring r2" data-s="4" data-a="0.82" style="left:315.4px;top:944.6px;width:280.3px;height:81.2px"></i></div><div class="ap" data-n="q6a" data-max="0"><img src="app/q6a.webp" alt="" style="top:0" decoding="async"></div><div class="ap" data-n="q6-2" data-max="0"><img src="app/q6-2.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="5" data-a="0.47" style="left:74.9px;top:436.4px;width:191.1px;height:73.3px"></i><i class="ring r2" data-s="5" data-a="0.47" style="left:278.8px;top:436.4px;width:141.8px;height:73.3px"></i></div><div class="ap" data-n="q6-4" data-max="0"><img src="app/q6-4.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="5" data-a="0.6" style="left:216.6px;top:512.9px;width:170.4px;height:73.3px"></i><i class="ring r2" data-s="5" data-a="0.6" style="left:457.2px;top:665.8px;width:133.8px;height:73.3px"></i></div><div class="ap" data-n="q6b" data-max="0"><img src="app/q6b.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="5" data-a="0.74" style="left:152.9px;top:589.4px;width:98.8px;height:73.3px"></i><i class="ring r2" data-s="5" data-a="0.74" style="left:73.3px;top:665.8px;width:159.3px;height:73.3px"></i></div><div class="ap" data-n="q7" data-max="0"><img src="app/q7.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="6" data-a="0.4" style="left:382.3px;top:799.6px;width:211.9px;height:73.3px"></i></div><div class="ap" data-n="q8" data-max="0"><img src="app/q8.webp" alt="" style="top:0" decoding="async"><i class="ring r2" data-s="7" data-a="0.38" style="left:473.1px;top:638.7px;width:95.6px;height:73.3px"></i><i class="ring r2" data-s="7" data-a="0.64" style="left:87.6px;top:841.0px;width:484.2px;height:109.9px"></i></div><div class="ap rest" data-n="q9" data-max="118"><div class="w" style="top:173.6px;height:1060.9px"><div class="roll"><img src="app/q9.webp" alt="" style="top:-173.6px" decoding="async"><div style="position:absolute;top:-173.6px;left:0"><i class="ring r2" data-s="8" data-a="0.25" style="left:31.9px;top:286.7px;width:563.9px;height:191.1px"></i><i class="ring r2" data-s="8" data-a="0.48" style="left:31.9px;top:533.6px;width:563.9px;height:251.7px"></i><i class="ring r2" data-s="8" data-a="0.64" style="left:31.9px;top:799.6px;width:563.9px;height:97.2px"></i><i class="ring r2" data-s="8" data-a="0.76" style="left:31.9px;top:911.1px;width:563.9px;height:97.2px"></i></div></div></div><div class="w" style="top:0;height:173.6px"><img src="app/q9.webp" alt="" style="top:0" decoding="async"></div><div class="w" style="bottom:0;height:122.7px"><img src="app/q9.webp" alt="" style="bottom:0" decoding="async"></div><i class="ring r2" data-s="8" data-a="0.9" style="left:20.7px;top:1250.4px;width:584.6px;height:92.4px"></i></div><div class="isl"></div><div class="sbar"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div>
+  <p class="sim">המסכים מהאפליקציה, עם נתונים לדוגמה</p>
+</div></section>
+
+<section class="app b" id="day" style="--len:520" data-app="day"><div class="pin wrap">
+  <div class="steps"><div class="step on"><h2 class="mid">כל יום, עד הדקה</h2><p class="lead">מה רואים, מתי, כמה זה עולה ואיך מגיעים.</p></div><div class="step"><small>הדרך לתחנה הבאה</small><h2 class="mid"><svg viewBox="0 0 16 16" aria-hidden="true"><g transform="translate(5.4 11) rotate(-14)"><ellipse cx="0" cy="-1.5" rx="1.35" ry="1.7" fill="#FF3500"/><circle cx="0" cy="1.6" r="1.05" fill="#FF3500"/><circle cx="0.85" cy="-2.7" r=".5" fill="#FF3500"/></g><g transform="translate(10.6 6) rotate(14)"><ellipse cx="0" cy="-1.5" rx="1.35" ry="1.7" fill="#FF3500"/><circle cx="0" cy="1.6" r="1.05" fill="#FF3500"/><circle cx="-0.85" cy="-2.7" r=".5" fill="#FF3500"/></g></svg>3 דקות הליכה</h2><p class="lead">מהפרלמנט ללאנגוש חם.</p></div><div class="step"><small>הדרך לתחנה הבאה</small><h2 class="mid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 10.4c0-1.3.9-2 2-2h1.1c.5-1.9 1.8-3 3.4-3s2.9 1.1 3.4 3h1.1c1.1 0 2 .7 2 2v.6H2.2v-.6Z" fill="#FF3500"/><path d="M6.8 8.6c.5-1.1 1.2-1.7 2-1.7s1.5.6 2 1.7Z" fill="#fff"/><circle cx="5.2" cy="11.8" r="1.25" fill="#FF3500"/><circle cx="10.8" cy="11.8" r="1.25" fill="#FF3500"/></svg>5 דקות נסיעה</h2><p class="lead">מהלאנגוש לקניון וסטאנד.</p></div><div class="step"><small>הדרך לתחנה הבאה</small><h2 class="mid"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.6" width="12" height="7.6" rx="1.8" fill="#FF3500"/><rect x="4.3" y="5" width="7.4" height="2.4" rx=".5" fill="#fff"/><circle cx="5" cy="12.4" r="1.15" fill="#FF3500"/><circle cx="11" cy="12.4" r="1.15" fill="#FF3500"/></svg>15 דקות אוטובוס</h2><p class="lead">מהקניון לאי מרגיט. מעבר לדוגמה.</p></div><div class="step"><h2 class="mid">מעדיפים דרך אחרת?</h2><p class="lead">לוחצים על ״החליפו״ ובוחרים איך להגיע.</p></div></div>
+  <div class="device" aria-hidden="true"><div class="phone"><div class="body3"><div class="scr"><div class="ap rest" data-n="day2" data-max="768"><div class="w" style="top:430.1px;height:801.2px"><div class="roll"><img src="app/day2.webp" alt="" style="top:-430.1px" decoding="async"><div style="position:absolute;top:-430.1px;left:0"><i class="ring r2" style="left:30.3px;top:796.4px;width:520.9px;height:275.6px"></i><i class="ring" style="left:328.1px;top:1070.4px;width:224.6px;height:57.3px"></i><i class="ring" style="left:328.1px;top:1414.5px;width:224.6px;height:57.3px"></i><i class="ring" style="left:307.4px;top:1758.5px;width:245.3px;height:57.3px"></i><i class="ring" style="left:310.6px;top:1763.3px;width:86.0px;height:47.8px"></i></div></div></div><div class="w" style="top:0;height:430.1px"><img src="app/day2.webp" alt="" style="top:0" decoding="async"></div><div class="w" style="bottom:0;height:125.8px"><img src="app/day2.webp" alt="" style="bottom:0" decoding="async"></div></div><div class="isl"></div><div class="sbar lt"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div>
+  <p class="sim">המסך מהאפליקציה, עם נתונים לדוגמה</p>
+</div></section>
+
+<section class="trip-in wrap" id="trip"><h2 class="big">8 ימים בבודפשט</h2><p class="lead">ככה נראה טיול שהאפליקציה בנתה. גללו, ועברו איתו מפעילות לפעילות.</p><a class="skip" href="#map">לדלג למפה</a></section>
+<section class="trip" style="--n:10" aria-label="המסלול בבודפשט"><div class="stage"><article class="scene on"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/parliament-t.webp"><img src="img/parliament-w.webp" alt="בניין הפרלמנט על גדת הדנובה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">בניין הפרלמנט</span></span></h3><p><span class="ln"><span style="--d:2">עד 12:30. הסמל של בודפשט, מבפנים.</span></span></p><div class="leg"><span><svg viewBox="0 0 16 16" aria-hidden="true"><g transform="translate(5.4 11) rotate(-14)"><ellipse cx="0" cy="-1.5" rx="1.35" ry="1.7" fill="#FF3500"/><circle cx="0" cy="1.6" r="1.05" fill="#FF3500"/><circle cx="0.85" cy="-2.7" r=".5" fill="#FF3500"/></g><g transform="translate(10.6 6) rotate(14)"><ellipse cx="0" cy="-1.5" rx="1.35" ry="1.7" fill="#FF3500"/><circle cx="0" cy="1.6" r="1.05" fill="#FF3500"/><circle cx="-0.85" cy="-2.7" r=".5" fill="#FF3500"/></g></svg>3 דקות הליכה לפעילות הבאה</span></div></div><span class="cr">צילום: <bdi>Nikolai Karaneschev · CC BY 3.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/langos-t.webp"><img src="img/langos-w.webp" alt="לאנגוש עם גבינה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>12:45</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">עצירה ללאנגוש</span></span></h3><p><span class="ln"><span style="--d:2">עד 13:45. מאפה הרחוב של הונגריה. תמונה להמחשה.</span></span></p><div class="leg"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 10.4c0-1.3.9-2 2-2h1.1c.5-1.9 1.8-3 3.4-3s2.9 1.1 3.4 3h1.1c1.1 0 2 .7 2 2v.6H2.2v-.6Z" fill="#FF3500"/><path d="M6.8 8.6c.5-1.1 1.2-1.7 2-1.7s1.5.6 2 1.7Z" fill="#fff"/><circle cx="5.2" cy="11.8" r="1.25" fill="#FF3500"/><circle cx="10.8" cy="11.8" r="1.25" fill="#FF3500"/></svg>5 דקות נסיעה לפעילות הבאה</span></div></div><span class="cr">צילום: <bdi>Dezidor · CC BY 3.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/westend-t.webp"><img src="img/westend-w.webp" alt="המדרגות הנעות בקניון וסטאנד" loading="eager" decoding="async"></picture><div class="txt wrap"><time>14:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">קניון וסטאנד</span></span></h3><p><span class="ln"><span style="--d:2">עד 16:30. קניות, אחרי ארוחת הצהריים.</span></span></p><div class="leg"><span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.6" width="12" height="7.6" rx="1.8" fill="#FF3500"/><rect x="4.3" y="5" width="7.4" height="2.4" rx=".5" fill="#fff"/><circle cx="5" cy="12.4" r="1.15" fill="#FF3500"/><circle cx="11" cy="12.4" r="1.15" fill="#FF3500"/></svg>15 דקות אוטובוס לפעילות הבאה (דוגמה)</span></div></div><span class="cr">צילום: <bdi>Wikimedia Commons · נחלת הכלל</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/margaret-t.webp"><img src="img/margaret-w.webp" alt="מדשאה ומגדל המים באי מרגיט" loading="eager" decoding="async"></picture><div class="txt wrap"><time>17:15</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">האי מרגיט</span></span></h3><p><span class="ln"><span style="--d:2">עד 19:00. אי ירוק באמצע הדנובה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Perituss · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/castle-t.webp"><img src="img/castle-w.webp" alt="הכיפה והחצר של מצודת בודה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">מצודת בודה</span></span></h3><p><span class="ln"><span style="--d:2">בוקר למעלה, וכל העיר למטה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Jorge Franganillo · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cruise-t.webp"><img src="img/cruise-w.webp" alt="סירה על הדנובה מול הפרלמנט בשקיעה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>17:30</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">שיט על הדנובה</span></span></h3><p><span class="ln"><span style="--d:2">רואים את העיר מהמים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Jorge Franganillo · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/szentendre-t.webp"><img src="img/szentendre-w.webp" alt="סמטה עם מטריות צבעוניות בסנטאנדרה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>15:45</time><div class="day"><span class="ln"><span style="--d:0">יום 4 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">סמטת המטריות</span></span></h3><p><span class="ln"><span style="--d:2">עיירת אמנים צבעונית, לא רחוק מהעיר.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>MOs810 · CC BY 4.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/bridge-t.webp"><img src="img/bridge-w.webp" alt="גשר השלשלאות והעיר מלמעלה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 5 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">גשר השלשלאות</span></span></h3><p><span class="ln"><span style="--d:2">ברגל מבודה לפשט.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Perituss · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/baths-t.webp"><img src="img/baths-w.webp" alt="הבריכה והמבנה הצהוב של מרחצאות סצ׳ני" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 6 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">מרחצאות סצ׳ני</span></span></h3><p><span class="ln"><span style="--d:2">בוקר שלם במים חמים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Christine Zenino · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/heroes-t.webp"><img src="img/heroes-w.webp" alt="העמוד המרכזי בכיכר הגיבורים" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 7 מתוך 8</span></span></div><h3><span class="ln"><span style="--d:1">כיכר הגיבורים</span></span></h3><p><span class="ln"><span style="--d:2">והטיול עוד לא נגמר.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Erik Cleves Kristensen · CC BY 2.0</bdi></span></article><div class="hud" aria-hidden="true"><div class="bars"></div><div class="clock"></div></div></div></section>
+
+<section class="mapsec" id="map"><div class="pin wrap">
+  <div><h2 class="mid">כל הטיול, על מפה אחת</h2><div class="mbar" aria-hidden="true"></div><ol class="places"><li><b>1</b>בניין הפרלמנט</li><li><b>2</b>קניון וסטאנד</li><li><b>3</b>האי מרגיט</li><li><b>4</b>מצודת בודה</li><li><b>5</b>גשר השלשלאות</li><li><b>6</b>מרחצאות סצ׳ני</li><li><b>7</b>כיכר הגיבורים</li></ol></div>
+  <div class="mwrap"><svg role="img" aria-label="מפה סכמטית של המקומות בבודפשט, לפי סדר הטיול"></svg></div>
+  <p class="sim" style="position:absolute;bottom:8px;left:var(--gut-l)">מפה סכמטית</p>
+</div></section>
+
+<section class="app" id="budget" style="--len:380" data-app="budget"><div class="pin wrap">
+  <div class="steps"><div class="step on"><h2 class="mid">בלי הפתעות באשראי</h2><p class="lead">כמה תכננתם, כמה כבר בתוכנית וכמה נשאר.</p></div><div class="step"><h2 class="mid">לאן הולך הכסף?</h2><p class="lead">טיסות, לינה, אוכל ופעילויות. כל שקל במקום.</p></div><div class="step"><h2 class="mid">התקציב השתנה?</h2><p class="lead">לוחצים על העיפרון ומעדכנים את הסכום.</p></div></div>
+  <div class="device" aria-hidden="true"><div class="phone"><div class="body3"><div class="scr"><div class="ap rest" data-n="budget" data-max="0"><img src="app/budget.webp" alt="" style="top:0" decoding="async"><i class="ring r2" style="left:33.5px;top:259.6px;width:560.7px;height:332.9px"></i><i class="ring sq" style="left:22.3px;top:649.9px;width:581.4px;height:86.0px"></i><i class="ring sq" style="left:22.3px;top:747.1px;width:581.4px;height:86.0px"></i><i class="ring sq" style="left:22.3px;top:844.2px;width:581.4px;height:86.0px"></i><i class="ring sq" style="left:22.3px;top:941.4px;width:581.4px;height:86.0px"></i><i class="ring" style="left:60.5px;top:289.9px;width:57.3px;height:57.3px"></i></div><div class="isl"></div><div class="sbar"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div>
+  <p class="sim">המסך מהאפליקציה, עם נתונים לדוגמה</p>
+</div></section>
+
+<section class="gal" aria-label="עוד מסכים מהאפליקציה"><h2 class="mid wrap">וגם בזמן הטיול, אנחנו איתכם</h2>
+  <div class="rail wrap" tabindex="0" aria-label="מסכים מהאפליקציה">
+    <figure class="gfig"><div class="device"><div class="phone"><div class="body3"><div class="scr"><div class="ap rest" data-n="home" data-max="953"><div class="w" style="top:0.0px;height:1231.3px"><div class="roll"><img src="app/home.webp" alt="" style="top:0.0px" decoding="async" loading=lazy><div style="position:absolute;top:0.0px;left:0"></div></div></div><div class="w" style="top:0;height:0.0px"><img src="app/home.webp" alt="" style="top:0" decoding="async" loading=lazy></div><div class="w" style="bottom:0;height:125.8px"><img src="app/home.webp" alt="" style="bottom:0" decoding="async" loading=lazy></div></div><div class="isl"></div><div class="sbar"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div><figcaption>הבית של הטיול</figcaption><p>כמה ימים נשארו, ומה עוד צריך לסגור לפני שטסים.</p></figure>
+    <figure class="gfig"><div class="device"><div class="phone"><div class="body3"><div class="scr"><div class="ap rest" data-n="chat" data-max="0"><img src="app/chat.webp" alt="" style="top:0" decoding="async" loading=lazy></div><div class="isl"></div><div class="sbar"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div><figcaption>עוזר אישי בעברית</figcaption><p>שואלים כל שאלה, או מבקשים לשנות את המסלול.</p></figure>
+    <figure class="gfig"><div class="device"><div class="phone"><div class="body3"><div class="scr"><div class="ap rest" data-n="more" data-max="829"><div class="w" style="top:0.0px;height:1231.3px"><div class="roll"><img src="app/more.webp" alt="" style="top:0.0px" decoding="async" loading=lazy><div style="position:absolute;top:0.0px;left:0"></div></div></div><div class="w" style="top:0;height:0.0px"><img src="app/more.webp" alt="" style="top:0" decoding="async" loading=lazy></div><div class="w" style="bottom:0;height:125.8px"><img src="app/more.webp" alt="" style="bottom:0" decoding="async" loading=lazy></div></div><div class="isl"></div><div class="sbar"><b>9:41</b><svg viewBox="0 0 110 28" fill="currentColor"><rect x="0" y="17" width="6" height="9" rx="1.5"/><rect x="9" y="12" width="6" height="14" rx="1.5"/><rect x="18" y="7" width="6" height="19" rx="1.5"/><rect x="27" y="2" width="6" height="24" rx="1.5"/><rect x="62" y="4" width="40" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="66" y="8" width="32" height="12" rx="3"/><rect x="104" y="10" width="3" height="8" rx="1.5"/></svg></div><div class="hbar"></div></div></div></div></div><figcaption>כל מה שצריך בדרך</figcaption><p>אירועים בעיר, מזג אוויר, שיחון, רשימת אריזה ועוד.</p></figure>
+  </div></section>
+
+<section class="film wrap" id="film">
+  <div><h2 class="big">טיול שלם, בדקה וקצת</h2><p class="lead">מהשאלה הראשונה ועד התקציב. תדליקו סאונד.</p></div>
+  <div class="player"><video id="vid" src="film.mp4" poster="img/poster.webp" playsinline preload="metadata" aria-label="סרטון: השאלון, המסלול והתקציב של טיול בבודפשט"></video><button class="play" id="play" aria-label="לנגן את הסרטון"></button></div>
+</section>
+
+<section class="before wrap">
+  <h2 class="mid">לפני שטסים</h2><p class="lead">עוד שני דברים קטנים, וסיימתם.</p>
+  <div class="offer"><h3>כרטיסים וסיורים</h3><span>Klook</span><p>כרטיסים לאטרקציות וסיורים מודרכים בבודפשט.</p></div>
+  <div class="offer"><h3>אינטרנט בחו״ל</h3><span>Airalo</span><p>eSIM להונגריה. מתקינים מהבית, ויש אינטרנט כבר בנחיתה.</p></div>
+</section>
+
+<section class="more" id="more" aria-label="טיולים מוכנים"><div class="more-h wrap"><h2 class="mid">דוגמאות לטיולים נוספים</h2><div class="arrows"><button class="prev" aria-label="לטיול הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="next" aria-label="לטיול הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div><div class="rail wrap" tabindex="0" aria-label="רשימת טיולים"><a class="poster" href="#rome"><img src="img/rome-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span><div><h3>רומא</h3>5 ימים · למסלול</div></a><a class="poster" href="#paris"><img src="img/paris-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wladyslaw (Taxiarchos228) · CC BY 3.0</bdi></span><div><h3>פריז</h3>5 ימים · למסלול</div></a><a class="poster" href="#prague"><img src="img/prague-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>MurderousPass · CC0</bdi></span><div><h3>פראג</h3>4 ימים · למסלול</div></a></div></section>
+
+<section class="end" id="join"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/finale-t.webp"><img src="img/finale-w.webp" alt="בניין הפרלמנט בבודפשט בלילה" loading="lazy" decoding="async"></picture>
+  <div class="a wrap"><h2 class="big">הטיול הבא שלכם<br> מתחיל כאן.</h2><p>SmarTravel בהרצה עם קבוצה קטנה של מטיילים. הצטרפו לרשימת ההמתנה, ותהיו הראשונים לדעת כשנפתח לכולם.</p></div>
+  <div class="b wrap"><button class="btn" id="joinb" aria-expanded="false" aria-controls="joinf">הצטרפות לרשימת המתנה</button>
+    <form class="join" id="joinf" hidden novalidate>
+      <h3>שומרים לך מקום</h3>
+      <div><label for="jn">שם</label><input type="text" id="jn" name="name" autocomplete="name" maxlength="60"></div>
+      <fieldset><legend>איך לפנות אליך?</legend>
+        <div class="pick"><label><input type="radio" name="g" value="m"><span>בלשון זכר</span></label><label><input type="radio" name="g" value="f"><span>בלשון נקבה</span></label><label><input type="radio" name="g" value="x"><span>לא משנה לי</span></label></div></fieldset>
+      <div><label for="je">מייל</label><input type="email" id="je" name="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com"></div>
+      <p class="err" id="jerr" role="alert"></p>
+      <button class="btn" type="submit">שמרו לי מקום</button>
+      <p class="fine">נשתמש בפרטים רק כדי לעדכן אותך על SmarTravel, ואפשר לבקש למחוק אותם בכל רגע במייל ל־smartravel.support@gmail.com. לא נעביר אותם לאף אחד.</p>
+    </form>
+    <div class="done" id="joind" role="status" hidden><h3 id="jdh"></h3><p id="jdp"></p></div></div>
+  <span class="cr">צילום: <bdi>Pierre Blaché · CC0</bdi></span>
+</section>
+</main>
+<main id="city" hidden></main>
+<template id="t-rome"><section class="trip-in wrap"><a class="back" href="#more">לכל הטיולים</a><h2 class="big">5 ימים ברומא</h2><p class="lead">מסלול לדוגמה לחמישה ימים. גללו, ועברו איתו מפעילות לפעילות.</p><a class="skip" href="#rome-map">לדלג למפה</a></section><section class="trip" style="--n:10" aria-label="המסלול ברומא"><div class="stage"><article class="scene on"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_colosseum-t.webp"><img src="img/r_colosseum-w.webp" alt="הקולוסיאום ברומא" loading="eager" decoding="async"></picture><div class="txt wrap"><time>15:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">הקולוסיאום</span></span></h3><p><span class="ln"><span style="--d:2">עד 17:00. כמעט 2,000 שנה של היסטוריה, מבפנים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_forum-t.webp"><img src="img/r_forum-w.webp" alt="עמודים והריסות בפורום הרומאי" loading="eager" decoding="async"></picture><div class="txt wrap"><time>17:15</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">הפורום הרומאי</span></span></h3><p><span class="ln"><span style="--d:2">עד 18:30. הלב של רומא העתיקה, ברגל.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Jebulon · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_vatican-t.webp"><img src="img/r_vatican-w.webp" alt="במוזיאוני הוותיקן" loading="eager" decoding="async"></picture><div class="txt wrap"><time>09:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">מוזיאוני הוותיקן</span></span></h3><p><span class="ln"><span style="--d:2">עד 12:30. והקפלה הסיסטינית בסוף הדרך.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_stpeter-t.webp"><img src="img/r_stpeter-w.webp" alt="כיכר פטרוס הקדוש והבזיליקה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>13:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">כיכר פטרוס הקדוש</span></span></h3><p><span class="ln"><span style="--d:2">הכיכר הגדולה של הוותיקן.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Jebulon · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_trastevere-t.webp"><img src="img/r_trastevere-w.webp" alt="סמטה ברובע טרסטוורה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>19:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">ערב בטרסטוורה</span></span></h3><p><span class="ln"><span style="--d:2">ארוחת ערב בסמטאות מרוצפות אבן.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>NateBergin · CC BY 4.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_trevi-t.webp"><img src="img/r_trevi-w.webp" alt="מזרקת טרווי" loading="eager" decoding="async"></picture><div class="txt wrap"><time>09:30</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">מזרקת טרווי</span></span></h3><p><span class="ln"><span style="--d:2">מטבע אחד, וחוזרים לרומא.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_pantheon-t.webp"><img src="img/r_pantheon-w.webp" alt="הפנתיאון ברומא" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:15</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">הפנתיאון</span></span></h3><p><span class="ln"><span style="--d:2">כיפה בת כמעט 1,900 שנה, עם פתח באמצע.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_navona-t.webp"><img src="img/r_navona-w.webp" alt="פיאצה נבונה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>11:15</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">פיאצה נבונה</span></span></h3><p><span class="ln"><span style="--d:2">שלוש מזרקות וגלידה ביד.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Meshari Alawfi · CC BY 4.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_borghese-t.webp"><img src="img/r_borghese-w.webp" alt="גני וילה בורגזה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 4 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">גני וילה בורגזה</span></span></h3><p><span class="ln"><span style="--d:2">בוקר ירוק, והעיר כולה למטה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Fred Romero · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/r_spanish-t.webp"><img src="img/r_spanish-w.webp" alt="המדרגות הספרדיות ברומא" loading="eager" decoding="async"></picture><div class="txt wrap"><time>13:00</time><div class="day"><span class="ln"><span style="--d:0">יום 4 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">המדרגות הספרדיות</span></span></h3><p><span class="ln"><span style="--d:2">135 מדרגות, ואין לאן למהר.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Nan Palmero · CC BY 2.0</bdi></span></article><div class="hud" aria-hidden="true"><div class="bars"></div><div class="clock"></div></div></div></section><section class="mapsec" id="rome-map"><div class="pin wrap"><div><h2 class="mid">כל הטיול, על מפה אחת</h2><div class="mbar" aria-hidden="true"></div><ol class="places"><li><b>1</b>הקולוסיאום</li><li><b>2</b>מוזיאוני הוותיקן</li><li><b>3</b>ערב בטרסטוורה</li><li><b>4</b>מזרקת טרווי</li><li><b>5</b>הפנתיאון</li><li><b>6</b>פיאצה נבונה</li><li><b>7</b>גני וילה בורגזה</li><li><b>8</b>המדרגות הספרדיות</li></ol></div><div class="mwrap"><svg role="img" aria-label="מפה סכמטית של המקומות ברומא, לפי סדר הטיול"></svg></div><p class="sim" style="position:absolute;bottom:8px;left:var(--gut-l)">מפה סכמטית</p></div></section><section class="cta wrap"><h2 class="big">רוצים טיול כזה,<br> רק שלכם?</h2><p class="lead">SmarTravel בונה מסלול כזה לפי הקצב, הטעם והתקציב שלכם. הצטרפו לרשימת ההמתנה, ותהיו הראשונים לנסות.</p><a class="btn" href="#join">הצטרפות לרשימת המתנה</a></section><section class="more" aria-label="עוד טיולים"><div class="more-h wrap"><h2 class="mid">דוגמאות לטיולים נוספים</h2><div class="arrows"><button class="prev" aria-label="לטיול הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="next" aria-label="לטיול הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div><div class="rail wrap" tabindex="0" aria-label="רשימת טיולים"><a class="poster" href="#trip"><img src="img/cruise-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Jorge Franganillo · CC BY 2.0</bdi></span><div><h3>בודפשט</h3>8 ימים · למסלול</div></a><a class="poster" href="#paris"><img src="img/paris-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wladyslaw (Taxiarchos228) · CC BY 3.0</bdi></span><div><h3>פריז</h3>5 ימים · למסלול</div></a><a class="poster" href="#prague"><img src="img/prague-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>MurderousPass · CC0</bdi></span><div><h3>פראג</h3>4 ימים · למסלול</div></a></div></section></template><template id="t-paris"><section class="trip-in wrap"><a class="back" href="#more">לכל הטיולים</a><h2 class="big">5 ימים בפריז</h2><p class="lead">מסלול לדוגמה לחמישה ימים. גללו, ועברו איתו מפעילות לפעילות.</p><a class="skip" href="#paris-map">לדלג למפה</a></section><section class="trip" style="--n:9" aria-label="המסלול בפריז"><div class="stage"><article class="scene on"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_eiffel-t.webp"><img src="img/p_eiffel-w.webp" alt="מגדל אייפל" loading="eager" decoding="async"></picture><div class="txt wrap"><time>16:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">מגדל אייפל</span></span></h3><p><span class="ln"><span style="--d:2">עד 18:00. פריז כולה מלמעלה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Taxiarchos228 · CC BY 3.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_seine-t.webp"><img src="img/p_seine-w.webp" alt="סירה על נהר הסן" loading="eager" decoding="async"></picture><div class="txt wrap"><time>19:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">שיט על הסן</span></span></h3><p><span class="ln"><span style="--d:2">פריז מהמים, מתחת לגשרים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Jebulon · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_louvre-t.webp"><img src="img/p_louvre-w.webp" alt="הפירמידה של הלובר" loading="eager" decoding="async"></picture><div class="txt wrap"><time>09:30</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">הלובר</span></span></h3><p><span class="ln"><span style="--d:2">עד 13:00. המונה ליזה, ועוד אלפי יצירות.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Irene Ledyaeva · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_tuileries-t.webp"><img src="img/p_tuileries-w.webp" alt="גני הטווילרי" loading="eager" decoding="async"></picture><div class="txt wrap"><time>13:30</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">גני הטווילרי</span></span></h3><p><span class="ln"><span style="--d:2">הפסקה ירוקה בין הלובר לכיכר הקונקורד.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Ali Sabbagh · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_arc-t.webp"><img src="img/p_arc-w.webp" alt="שער הניצחון בפריז" loading="eager" decoding="async"></picture><div class="txt wrap"><time>17:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">שער הניצחון</span></span></h3><p><span class="ln"><span style="--d:2">מהשאנז אליזה, עד הגג של השער.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_sacre-t.webp"><img src="img/p_sacre-w.webp" alt="בזיליקת סקרה-קר במונמארטר" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">מונמארטר</span></span></h3><p><span class="ln"><span style="--d:2">גבעת האמנים, והבזיליקה הלבנה בראשה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Renée Kools · CC BY 4.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_notredame-t.webp"><img src="img/p_notredame-w.webp" alt="קתדרלת נוטרדאם" loading="eager" decoding="async"></picture><div class="txt wrap"><time>15:00</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">נוטרדאם</span></span></h3><p><span class="ln"><span style="--d:2">הקתדרלה שנפתחה מחדש אחרי השריפה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Romainbehar · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_versailles-t.webp"><img src="img/p_versailles-w.webp" alt="ארמון ורסאי" loading="eager" decoding="async"></picture><div class="txt wrap"><time>09:30</time><div class="day"><span class="ln"><span style="--d:0">יום 4 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">ארמון ורסאי</span></span></h3><p><span class="ln"><span style="--d:2">יום של ארמונות וגנים, מחוץ לעיר.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Julian Lupyan · נחלת הכלל</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/p_orsay-t.webp"><img src="img/p_orsay-w.webp" alt="במוזיאון אורסה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 5 מתוך 5</span></span></div><h3><span class="ln"><span style="--d:1">מוזיאון אורסה</span></span></h3><p><span class="ln"><span style="--d:2">תחנת רכבת שהפכה לבית של האימפרסיוניסטים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>R Boed · CC BY 2.0</bdi></span></article><div class="hud" aria-hidden="true"><div class="bars"></div><div class="clock"></div></div></div></section><section class="mapsec" id="paris-map"><div class="pin wrap"><div><h2 class="mid">כל הטיול, על מפה אחת</h2><div class="mbar" aria-hidden="true"></div><ol class="places"><li><b>1</b>מגדל אייפל</li><li><b>2</b>הלובר</li><li><b>3</b>גני הטווילרי</li><li><b>4</b>שער הניצחון</li><li><b>5</b>מונמארטר</li><li><b>6</b>נוטרדאם</li><li><b>7</b>מוזיאון אורסה</li></ol></div><div class="mwrap"><svg role="img" aria-label="מפה סכמטית של המקומות בפריז, לפי סדר הטיול"></svg></div><p class="sim" style="position:absolute;bottom:8px;left:var(--gut-l)">מפה סכמטית</p></div></section><section class="cta wrap"><h2 class="big">רוצים טיול כזה,<br> רק שלכם?</h2><p class="lead">SmarTravel בונה מסלול כזה לפי הקצב, הטעם והתקציב שלכם. הצטרפו לרשימת ההמתנה, ותהיו הראשונים לנסות.</p><a class="btn" href="#join">הצטרפות לרשימת המתנה</a></section><section class="more" aria-label="עוד טיולים"><div class="more-h wrap"><h2 class="mid">דוגמאות לטיולים נוספים</h2><div class="arrows"><button class="prev" aria-label="לטיול הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="next" aria-label="לטיול הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div><div class="rail wrap" tabindex="0" aria-label="רשימת טיולים"><a class="poster" href="#trip"><img src="img/cruise-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Jorge Franganillo · CC BY 2.0</bdi></span><div><h3>בודפשט</h3>8 ימים · למסלול</div></a><a class="poster" href="#rome"><img src="img/rome-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span><div><h3>רומא</h3>5 ימים · למסלול</div></a><a class="poster" href="#prague"><img src="img/prague-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>MurderousPass · CC0</bdi></span><div><h3>פראג</h3>4 ימים · למסלול</div></a></div></section></template><template id="t-prague"><section class="trip-in wrap"><a class="back" href="#more">לכל הטיולים</a><h2 class="big">4 ימים בפראג</h2><p class="lead">מסלול לדוגמה לארבעה ימים. גללו, ועברו איתו מפעילות לפעילות.</p><a class="skip" href="#prague-map">לדלג למפה</a></section><section class="trip" style="--n:9" aria-label="המסלול בפראג"><div class="stage"><article class="scene on"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_oldtown-t.webp"><img src="img/g_oldtown-w.webp" alt="כיכר העיר העתיקה בפראג" loading="eager" decoding="async"></picture><div class="txt wrap"><time>15:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">כיכר העיר העתיקה</span></span></h3><p><span class="ln"><span style="--d:2">הלב של פראג, מוקף מגדלים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Richard Mortel · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_orloj-t.webp"><img src="img/g_orloj-w.webp" alt="השעון האסטרונומי בפראג" loading="eager" decoding="async"></picture><div class="txt wrap"><time>16:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">השעון האסטרונומי</span></span></h3><p><span class="ln"><span style="--d:2">בן יותר מ-600 שנה, ועדיין מופיע כל שעה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Richard Mortel · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_charles-t.webp"><img src="img/g_charles-w.webp" alt="גשר קארל" loading="eager" decoding="async"></picture><div class="txt wrap"><time>18:00</time><div class="day"><span class="ln"><span style="--d:0">יום 1 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">גשר קארל</span></span></h3><p><span class="ln"><span style="--d:2">גשר אבן מהמאה ה-14, עם 30 פסלים.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Giorgio Galeotti · CC BY 4.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_castle-t.webp"><img src="img/g_castle-w.webp" alt="טירת פראג" loading="eager" decoding="async"></picture><div class="txt wrap"><time>09:30</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">טירת פראג</span></span></h3><p><span class="ln"><span style="--d:2">עד 13:00. אחד ממתחמי הטירות הגדולים בעולם.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Lucas Garron · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_golden-t.webp"><img src="img/g_golden-w.webp" alt="סמטת הזהב בטירת פראג" loading="eager" decoding="async"></picture><div class="txt wrap"><time>13:15</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">סמטת הזהב</span></span></h3><p><span class="ln"><span style="--d:2">בתים קטנטנים וצבעוניים, בתוך החומות.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>giggel · CC BY 3.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_mala-t.webp"><img src="img/g_mala-w.webp" alt="גגות מאלה סטרנה" loading="eager" decoding="async"></picture><div class="txt wrap"><time>16:00</time><div class="day"><span class="ln"><span style="--d:0">יום 2 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">מאלה סטרנה</span></span></h3><p><span class="ln"><span style="--d:2">גגות אדומים וכנסיות בארוק, למטה מהטירה.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Nan Palmero · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_jewish-t.webp"><img src="img/g_jewish-w.webp" alt="בית הכנסת אלטנוי" loading="eager" decoding="async"></picture><div class="txt wrap"><time>10:00</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">הרובע היהודי</span></span></h3><p><span class="ln"><span style="--d:2">בית הכנסת אלטנוי עומד כאן מהמאה ה-13.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Richard Mortel · CC BY 2.0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_petrin-t.webp"><img src="img/g_petrin-w.webp" alt="מגדל התצפית בגבעת פטרין" loading="eager" decoding="async"></picture><div class="txt wrap"><time>15:00</time><div class="day"><span class="ln"><span style="--d:0">יום 3 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">גבעת פטרין</span></span></h3><p><span class="ln"><span style="--d:2">גבעה ירוקה, ומגדל תצפית מעל העיר.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>VANOCE2022 · CC0</bdi></span></article><article class="scene"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g_vltava-t.webp"><img src="img/g_vltava-w.webp" alt="נהר הוולטאבה בפראג" loading="eager" decoding="async"></picture><div class="txt wrap"><time>11:00</time><div class="day"><span class="ln"><span style="--d:0">יום 4 מתוך 4</span></span></div><h3><span class="ln"><span style="--d:1">שיט על הוולטאבה</span></span></h3><p><span class="ln"><span style="--d:2">פראג מהמים, מתחת לגשר קארל.</span></span></p><div class="leg"></div></div><span class="cr">צילום: <bdi>Giorgio Galeotti · CC BY 4.0</bdi></span></article><div class="hud" aria-hidden="true"><div class="bars"></div><div class="clock"></div></div></div></section><section class="mapsec" id="prague-map"><div class="pin wrap"><div><h2 class="mid">כל הטיול, על מפה אחת</h2><div class="mbar" aria-hidden="true"></div><ol class="places"><li><b>1</b>כיכר העיר העתיקה</li><li><b>2</b>גשר קארל</li><li><b>3</b>טירת פראג</li><li><b>4</b>מאלה סטרנה</li><li><b>5</b>הרובע היהודי</li><li><b>6</b>גבעת פטרין</li></ol></div><div class="mwrap"><svg role="img" aria-label="מפה סכמטית של המקומות בפראג, לפי סדר הטיול"></svg></div><p class="sim" style="position:absolute;bottom:8px;left:var(--gut-l)">מפה סכמטית</p></div></section><section class="cta wrap"><h2 class="big">רוצים טיול כזה,<br> רק שלכם?</h2><p class="lead">SmarTravel בונה מסלול כזה לפי הקצב, הטעם והתקציב שלכם. הצטרפו לרשימת ההמתנה, ותהיו הראשונים לנסות.</p><a class="btn" href="#join">הצטרפות לרשימת המתנה</a></section><section class="more" aria-label="עוד טיולים"><div class="more-h wrap"><h2 class="mid">דוגמאות לטיולים נוספים</h2><div class="arrows"><button class="prev" aria-label="לטיול הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="next" aria-label="לטיול הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div><div class="rail wrap" tabindex="0" aria-label="רשימת טיולים"><a class="poster" href="#trip"><img src="img/cruise-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Jorge Franganillo · CC BY 2.0</bdi></span><div><h3>בודפשט</h3>8 ימים · למסלול</div></a><a class="poster" href="#rome"><img src="img/rome-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wilfredor · CC0</bdi></span><div><h3>רומא</h3>5 ימים · למסלול</div></a><a class="poster" href="#paris"><img src="img/paris-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Wladyslaw (Taxiarchos228) · CC BY 3.0</bdi></span><div><h3>פריז</h3>5 ימים · למסלול</div></a></div></section></template>
+<footer class="wrap"><strong style="color:var(--ink)">SmarTravel</strong><span>גרסה לאישור. רשימת ההמתנה והקישורים בדף עוד לא פעילים.</span>
+<details><summary>קרדיטים לתמונות</summary><p>התמונות מ-Wikimedia Commons, ונחתכו כדי להתאים למסך.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_(47634894421).jpg">Széchenyi Chain Bridge (47634894421)</a> · a.canvas.of.light · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2015_Budapest_-_panoramio_(93).jpg">Hungarian Parliament Building from across the Danube, 2015 Budapest - panoramio (93)</a> · Nikolai Karaneschev · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lango%C5%A1_se_s%C3%BDrem_a_tatarkou.jpg">Langoš se sýrem a tatarkou</a> · Dezidor · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Westend.JPG">Westend</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/mark/1.0/">נחלת הכלל</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Margaret_Island_2014.jpg">Margaret Island 2014</a> · Perituss · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Budapest_Buda_Castle_(54175679441).jpg">Budapest Buda Castle (54175679441)</a> · Jorge Franganillo · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Budapest_Hungarian_Parliament_(54174790517).jpg">Budapest Hungarian Parliament (54174790517)</a> · Jorge Franganillo · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Szentendre_city_view_09.jpg">Szentendre city view 09</a> · MOs810 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_2014.jpg">Széchenyi Chain Bridge 2014</a> · Perituss · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9ch%C3%A9nyi_Spa_(7137317615).jpg">Széchényi Spa (7137317615)</a> · Christine Zenino · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Heroes_Square_(26848702174).jpg">Heroes Square (26848702174)</a> · Erik Cleves Kristensen · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg">Hungarian Parliament Building 2023-9</a> · Pierre Blaché · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg">Colosseum of Rome, Italy</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paris_-_Eiffelturm_und_Marsfeld2.jpg">Paris - Eiffelturm und Marsfeld2</a> · Wladyslaw (Taxiarchos228) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prague_skyline_view.jpg">Prague skyline view</a> · MurderousPass · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_2004_3_edit1.jpg">Tower Bridge 2004 3 edit1</a> · Misterweiss · <a href="https://creativecommons.org/publicdomain/mark/1.0/">נחלת הכלל</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_skyline_-_Sony_A7R_(11851514156).jpg">Tokyo skyline - Sony A7R (11851514156)</a> · Luke Ma · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Wat_Arun_03-2012-01.JPG">Wat Arun 03-2012-01</a> · Rolf Heinrich, Köln · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Barcelona_-_Temple_Expiatori_de_la_Sagrada_Fam%C3%ADlia_(2).jpg">Barcelona - Temple Expiatori de la Sagrada Família (2)</a> · Fred Romero · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Parthenon_-_facade_ouest.jpg">Parthenon - facade ouest</a> · Eusebius · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Dubai_2010.JPG">Dubai 2010</a> · Paul Wilhelm · <a href="https://creativecommons.org/publicdomain/mark/1.0/">נחלת הכלל</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Calle_de_Alcal%C3%A1_(Madrid)_16.jpg">Calle de Alcalá (Madrid) 16</a> · Fermín Rodríguez Fajardo · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Alfama_(by_Awersowy)_2.jpg">Alfama (by Awersowy) 2</a> · Nostrix · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Amsterdam_Canal_Houses_(Unsplash).jpg">Amsterdam Canal Houses (Unsplash)</a> · Kaci Baum · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Szimpla_Kert_Farmers%27_Market_(30579287874).jpg">Szimpla Kert Farmers&#x27; Market (30579287874)</a> · Jorge Franganillo · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tropical_Noir_Chic_Boutique_Hotel_Room_in_Lisbon_(54940806211).jpg">Tropical Noir Chic Boutique Hotel Room in Lisbon (54940806211)</a> · Dale Cruse · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg">Colosseum of Rome and Roman forum</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Forum_Romanum_through_Arch_of_Septimius_Severus_Forum_Romanum_Rome.jpg">Forum Romanum through Arch of Septimius Severus Forum Romanum Rome</a> · Jebulon · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Circular_staircase_of_the_Vatican_Museums_02.jpg">Circular staircase of the Vatican Museums 02</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Piazza_San_Pietro,_Obelisque,_piazza_Pio_XII,_Via_della_Conciliazione,_Vatican,_Rome,_Italy.jpg">Piazza San Pietro, Obelisque, piazza Pio XII, Via della Conciliazione, Vatican, Rome, Italy</a> · Jebulon · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:01_Santa_Maria_in_Trastevere_Facade.jpg">01 Santa Maria in Trastevere Facade</a> · NateBergin · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg">Fontaine Trevi - Rome</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Portico_of_the_Pantheon_and_Piazza_della_Rotonda_with_visitors,_Rome.jpg">Portico of the Pantheon and Piazza della Rotonda with visitors, Rome</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:PiazzaNavona1.jpg">PiazzaNavona1</a> · Meshari Alawfi · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Roma_-_Piazza_del_Popolo_(41005007040).jpg">Roma - Piazza del Popolo (41005007040)</a> · Fred Romero · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Spanish_Steps_(51364925372).jpg">Spanish Steps (51364925372)</a> · Nan Palmero · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paris_-_Eiffelturm_-_frontal_vom_Marsfeld.jpg">Paris - Eiffelturm - frontal vom Marsfeld</a> · Taxiarchos228 · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Guichets_Louvre_Bateau_Mouche.jpg">Guichets Louvre Bateau Mouche</a> · Jebulon · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Louvre_Pyramid_(Unsplash).jpg">Louvre Pyramid (Unsplash)</a> · Irene Ledyaeva · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pavillon_de_Flore_from_the_Tuileries_Garden,_Paris_5_November_2019.jpg">Pavillon de Flore from the Tuileries Garden, Paris 5 November 2019</a> · Ali Sabbagh · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_de_l%27%C3%89toile_at_night_vertical_fix.jpg">Arc de Triomphe de l&#x27;Étoile at night vertical fix</a> · Wilfredor · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Basilique_du_Sacr%C3%A9-C%C5%93ur_2026-01-03-2.jpg">Basilique du Sacré-Cœur 2026-01-03-2</a> · Renée Kools · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paris_4e_-_Cath%C3%A9drale_Notre-Dame_de_Paris_-_Nouvelle_f%C3%A8che.jpg">Paris 4e - Cathédrale Notre-Dame de Paris - Nouvelle fèche</a> · Romainbehar · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Main_Fa%C3%A7ade,_Palace_of_Versailles,_Cour_Royale.jpg">Main Façade, Palace of Versailles, Cour Royale</a> · Julian Lupyan · <a href="https://creativecommons.org/publicdomain/mark/1.0/">נחלת הכלל</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Reverse_face_of_clock_in_Gare_d%27Orsay_(51919385539).jpg">Reverse face of clock in Gare d&#x27;Orsay (51919385539)</a> · R Boed · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Old_Town_Square,_Prague_(116)_(26244577506).jpg">Old Town Square, Prague (116) (26244577506)</a> · Richard Mortel · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Town_Hall_Clock,_Prague,_15th_century_and_after_(5)_(26017753530).jpg">Town Hall Clock, Prague, 15th century and after (5) (26017753530)</a> · Richard Mortel · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_-_Praha,_%C4%8Cesk%C3%A1_republika_-_May_17,_2019.jpg">Karlův most - Praha, Česká republika - May 17, 2019</a> · Giorgio Galeotti · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prague_Castle_at_Night_viewed_from_Charles_Bridge.jpg">Prague Castle at Night viewed from Charles Bridge</a> · Lucas Garron · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prag,_Hradschin_%E2%80%93_Das_Goldene_G%C3%A4sschen_-_Zlat%C3%A1_uli%C4%8Dka_-_panoramio.jpg">Prag, Hradschin – Das Goldene Gässchen - Zlatá ulička - panoramio</a> · giggel · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prague_Rooftops_(35147212526).jpg">Prague Rooftops (35147212526)</a> · Nan Palmero · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Old-New_Synagogue,_Prague,_built_around_1270_(3)_(26185419645).jpg">Old-New Synagogue, Prague, built around 1270 (3) (26185419645)</a> · Richard Mortel · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Petrinska_rozhledna_a_nejblizsi_okoli_20250427_115541.jpg">Petrinska rozhledna a nejblizsi okoli 20250427 115541</a> · VANOCE2022 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Vltava_-_Nov%C3%A9_M%C4%9Bsto,_Praha,_%C4%8Cesk%C3%A1_republika_-_May_18,_2019_01.jpg">Vltava - Nové Město, Praha, Česká republika - May 18, 2019 01</a> · Giorgio Galeotti · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li></ul></details></footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sg = (t, a, d) => cl((t - a) / d), mix = (a, b, p) => a + (b - a) * p;
+  const io = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), out = (p) => 1 - Math.pow(1 - p, 4);
+  const back = (p) => (p <= 0 ? 0 : p >= 1 ? 1 : 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const anim = !reduce.matches;
+  if (anim) root.classList.add('js');
+  // Every trip: its times, and its map (real places, a river through them).
+  const TRIPS = {"budapest": {"t": ["10:00", "12:45", "14:00", "17:15", "10:00", "17:30", "15:45", "10:00", "10:00", "10:00"], "map": {"cx": 548, "cy": 1060, "x0": 19.0605, "y0": 47.5105, "kx": 16092.800000000001, "ky": 25131.2, "vb": "90 545 900 1060", "rw": 104, "p": [["parliament", 47.5071, 19.0457, 40, 0], ["westend", 47.5127, 19.0577, 40, 0], ["margaret", 47.527, 19.0469, 0, 0], ["castle", 47.4962, 19.0396, -52, 60], ["bridge", 47.499, 19.0437, 70, 40], ["baths", 47.5186, 19.082, -6, -70], ["heroes", 47.5149, 19.0778, -34, 78]], "river": [[47.575, 19.066], [47.556, 19.061], [47.5385, 19.0545], [47.5265, 19.0487], [47.5147, 19.044], [47.507, 19.0425], [47.4989, 19.0437], [47.4908, 19.0487], [47.4857, 19.0553], [47.4795, 19.064], [47.468, 19.068], [47.45, 19.07]], "parks": [[47.515, 19.0835, 125, 165, -35]], "islands": [[[47.5355, 19.0533], [47.5265, 19.0487], [47.5178, 19.0455]]], "bridges": [[47.5147, 19.039, 47.5133, 19.0492], [47.4994, 19.0398, 47.4985, 19.0478], [47.4903, 19.0448, 47.4917, 19.053], [47.4843, 19.052, 47.4872, 19.0588]]}}, "rome": {"t": ["15:00", "17:15", "09:00", "13:00", "19:00", "09:30", "10:15", "11:15", "10:00", "13:00"], "map": {"cx": 450, "cy": 530, "x0": 12.4729, "y0": 41.9004, "kx": 14507.772020725151, "ky": 19491.65369188009, "vb": "0 0 900 1060", "p": [["r_colosseum", 41.8902, 12.4922, 2.7, 12.4], ["r_vatican", 41.9065, 12.4536, 0.0, 0.0], ["r_trastevere", 41.8895, 12.4699, -21.7, 19.9], ["r_trevi", 41.9009, 12.4833, 97.0, 38.2], ["r_pantheon", 41.8986, 12.4769, 13.9, 71.6], ["r_navona", 41.8992, 12.4731, -50.2, -61.9], ["r_borghese", 41.9113, 12.48, -22.3, -78.8], ["r_spanish", 41.906, 12.4828, -19.4, -1.3]], "river": [[41.924, 12.4655], [41.9178, 12.4677], [41.9105, 12.4718], [41.9047, 12.4728], [41.903, 12.4705], [41.9017, 12.4663], [41.9006, 12.465], [41.8975, 12.4636], [41.8962, 12.466], [41.8924, 12.4705], [41.8909, 12.4738], [41.8906, 12.4775], [41.8878, 12.4795], [41.8805, 12.4742], [41.874, 12.471]], "rw": 70}}, "paris": {"t": ["16:00", "19:00", "09:30", "13:30", "17:00", "10:00", "15:00", "09:30", "10:00"], "map": {"cx": 450, "cy": 530, "x0": 2.3222, "y0": 48.86985, "kx": 10108.303249097533, "ky": 15367.495082335145, "vb": "0 0 900 1060", "p": [["p_eiffel", 48.8584, 2.2945, 0.0, 0.0], ["p_louvre", 48.8606, 2.3376, 41.9, -13.2], ["p_tuileries", 48.8634, 2.3275, -32.8, -72.7], ["p_arc", 48.8738, 2.295, 0.0, 0.0], ["p_sacre", 48.8867, 2.3431, 0.0, 0.0], ["p_notredame", 48.853, 2.3499, 20.6, 24.9], ["p_orsay", 48.86, 2.3266, -29.7, 61.0]], "river": [[48.844, 2.27], [48.8466, 2.276], [48.8556, 2.2876], [48.8598, 2.2925], [48.8635, 2.3018], [48.864, 2.3105], [48.8638, 2.3137], [48.8635, 2.3196], [48.8598, 2.33], [48.8583, 2.3375], [48.8575, 2.3412], [48.8533, 2.3449], [48.8515, 2.3502], [48.8505, 2.3545], [48.8505, 2.359], [48.845, 2.366], [48.84, 2.373]], "rw": 80}}, "prague": {"t": ["15:00", "16:00", "18:00", "09:30", "13:15", "16:00", "10:00", "15:00", "11:00"], "map": {"cx": 450, "cy": 530, "x0": 14.4082, "y0": 50.087199999999996, "kx": 21374.04580152581, "ky": 33312.57196726274, "vb": "0 0 900 1060", "p": [["g_oldtown", 50.0875, 14.4213, 19.2, 34.9], ["g_charles", 50.0865, 14.4114, 19.9, 3.7], ["g_castle", 50.0909, 14.4005, -21.9, -34.9], ["g_mala", 50.088, 14.4036, 2.0, 31.2], ["g_jewish", 50.0903, 14.4189, -19.2, -34.9], ["g_petrin", 50.0835, 14.3951, 0.0, 0.0]], "river": [[50.0985, 14.439], [50.096, 14.433], [50.094, 14.4255], [50.0928, 14.416], [50.0895, 14.4137], [50.0865, 14.4115], [50.0815, 14.4095], [50.0755, 14.4115], [50.0716, 14.413], [50.066, 14.414]], "rw": 70}}};
+  const CITIES = Object.keys(TRIPS).filter((k) => k !== 'budapest');
+
+  function drawMap(sv, name) {
+    const m = TRIPS[name].map, X = (g) => m.cx + (g - m.x0) * m.kx, Y = (l) => m.cy - (l - m.y0) * m.ky;
+    const at = m.p.map((p) => [X(p[2]) + p[3], Y(p[1]) + p[4]]);
+    const smooth = (pts) => { const q = pts.map(([a, b]) => [X(b), Y(a)]); let s = `M${q[0]}`; for (let i = 0; i < q.length - 1; i++) { const a = q[i - 1] || q[i], b = q[i], c = q[i + 1], d = q[i + 2] || c; s += ` C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (d[0] - b[0]) / 6},${c[1] - (d[1] - b[1]) / 6} ${c}`; } return s; };
+    let grid = '';
+    for (let i = -14; i < 26; i++) grid += `<path d="M${-900 + i * 130} 2500 L${-260 + i * 130} -600"/>`;
+    for (let i = -3; i < 16; i++) grid += `<path d="M-1400 ${i * 165 - 250} L2500 ${i * 165 + 350}"/>`;
+    const id = 'round-' + name;
+    sv.setAttribute('viewBox', m.vb);
+    sv.innerHTML = `<defs><clipPath id="${id}"><circle r="72"/></clipPath></defs><g stroke="#fff" stroke-width="7" opacity=".85">${grid}</g>` +
+      (m.parks || []).map(([l, g, rx, ry, r]) => `<ellipse cx="${X(g)}" cy="${Y(l)}" rx="${rx}" ry="${ry}" fill="#CDE5CF" transform="rotate(${r} ${X(g)} ${Y(l)})"/>`).join('') +
+      `<path d="${smooth(m.river)}" fill="none" stroke="#A9D6EA" stroke-width="${m.rw}"/>` +
+      (m.islands || []).map((s) => `<path d="${smooth(s)}" fill="none" stroke="#CDE5CF" stroke-width="40" stroke-linecap="round"/>`).join('') +
+      (m.bridges || []).map((b) => `<line x1="${X(b[1])}" y1="${Y(b[0])}" x2="${X(b[3])}" y2="${Y(b[2])}" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`).join('') +
+      `<path class="rt" d="M${at.map((p) => p.join(',')).join(' L')}" fill="none" stroke="#FF3500" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>` +
+      m.p.map((p, i) => `<g transform="translate(${at[i]})"><g class="mp"><circle r="81" fill="#fff"/><image href="img/${p[0]}-t.webp" x="-72" y="-118" width="144" height="256" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="-60" r="28" fill="#FF3500" stroke="#fff" stroke-width="5"/><text x="60" y="-50" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="30" fill="#fff">${i + 1}</text></g></g>`).join('');
+  }
+
+  // One trip on the page: its scenes one after another, then its map.
+  const dig = `<div class="d"><div>${Array.from({ length: 10 }, (_, n) => `<span>${n}</span>`).join('')}</div></div>`;
+  function tripParts(view, name) {
+    const trip = $('.trip', view), mapsec = $('.mapsec', view), sv = $('svg', mapsec);
+    drawMap(sv, name);
+    const scenes = $$('.scene', trip), bars = $('.bars', trip), clock = $('.clock', trip), mbar = $('.mbar', mapsec), rt = $('.rt', sv), pins = $$('.mp', sv);
+    bars.innerHTML = scenes.map(() => '<i><b></b></i>').join('');
+    clock.innerHTML = dig + dig + '<div class="c">:</div>' + dig + dig;
+    mbar.innerHTML = pins.map(() => '<i><b></b></i>').join('');
+    const P = { T: TRIPS[name].t, trip, mapsec, scenes, N: scenes.length, pics: scenes.map((s) => $('img', s)), fills: $$('b', bars), clock, digits: $$('.d>div', clock), stage: $('.stage', trip), rt, RL: rt.getTotalLength(), pins, places: $$('.places li', mapsec), mfills: $$('b', mbar), on: -1, box: {} };
+    rt.style.strokeDasharray = P.RL;
+    return P;
+  }
+
+  // The rails of trips, with their arrows.
+  function initRails(scope) {
+    $$('.more', scope).forEach((sec) => {
+      const rail = $('.rail', sec), posters = $$('.poster', rail);
+      let shown = 0;
+      const move = (d) => { shown = cl(shown + d, 0, posters.length - 1); posters[shown].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }); };
+      $('.next', sec).onclick = () => move(1); $('.prev', sec).onclick = () => move(-1);
+      rail.addEventListener('scrollend', () => { const edge = rail.getBoundingClientRect().right; shown = posters.reduce((m, p, i) => (Math.abs(p.getBoundingClientRect().right - edge) < Math.abs(posters[m].getBoundingClientRect().right - edge) ? i : m), 0); });
+      rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); move(1); } if (e.key === 'ArrowRight') { e.preventDefault(); move(-1); } });
+    });
+  }
+
+  // The film and the waiting list work without any of the motion.
+  const vid = $('#vid'), play = $('#play');
+  play.addEventListener('click', () => { vid.controls = true; play.hidden = true; vid.play().catch(() => { play.hidden = false; }); });
+  vid.addEventListener('ended', () => { vid.controls = false; vid.currentTime = 0; vid.load(); play.hidden = false; });
+  const joinb = $('#joinb'), joinf = $('#joinf'), joind = $('#joind'), jerr = $('#jerr');
+  const openJoin = () => {
+    if (!joind.hidden) return;
+    joinb.hidden = true; joinb.setAttribute('aria-expanded', 'true'); joinf.hidden = false;
+    setTimeout(() => { joinf.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); $('#jn').focus({ preventScroll: true }); }, 60);
+  };
+  joinb.onclick = openJoin;
+  $('#joint').addEventListener('click', () => { if (view === 'home') openJoin(); });
+  // The waiting list: one row in SmarTravel's database. The key is the app's
+  // public one; the table only accepts new rows, and no one can read it with it.
+  const WAITLIST = 'https://kkfrihjgoagjlsnjxohb.supabase.co/rest/v1/waitlist_signups', PUBLIC_KEY = 'sb_publishable_dk9E2Wu1Sjce33g_GhP9Cw_9ZaGvUSn';
+  let sending = false;
+  joinf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const name = $('#jn').value.trim(), g = (joinf.querySelector('input[name=g]:checked') || {}).value, mail = $('#je').value.trim();
+    const bad = !name ? ['איך קוראים לך?', '#jn'] : !g ? ['איך לפנות אליך?', 'input[name=g]'] : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? ['נראה שחסר משהו בכתובת המייל.', '#je'] : null;
+    if (bad) { jerr.textContent = bad[0]; joinf.querySelector(bad[1]).focus(); return; }
+    jerr.textContent = '';
+    const button = joinf.querySelector('button[type=submit]');
+    sending = true; button.disabled = true;
+    try {
+      const r = await fetch(WAITLIST, { method: 'POST', headers: { apikey: PUBLIC_KEY, Authorization: 'Bearer ' + PUBLIC_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ name, address_as: g, email: mail, source: 'site' }) });
+      // 409: already on the list -- done all the same.
+      if (!r.ok && r.status !== 409) throw new Error(String(r.status));
+    } catch {
+      jerr.textContent = 'משהו השתבש בשמירה. אפשר לנסות שוב בעוד רגע.';
+      sending = false; button.disabled = false;
+      return;
+    }
+    const first = name.split(/\s+/)[0];
+    $('#jdh').textContent = `תודה, ${first}!`;
+    $('#jdp').textContent = { m: 'אתה ברשימה. ברגע שנפתח, תהיה מהראשונים לדעת.', f: 'את ברשימה. ברגע שנפתח, תהיי מהראשונות לדעת.', x: 'נרשמת לרשימה. ברגע שנפתח, נכתוב לך.' }[g];
+    joinf.hidden = true; joind.hidden = false;
+  });
+
+  // Two views: the home page (with Budapest), or one other trip on its own.
+  const home = $('#home'), city = $('#city'), cache = {};
+  let view = null, cur = null;
+  function show(name) {
+    if (name === view) return false;
+    view = name;
+    if (name === 'home') { city.hidden = true; city.replaceChildren(); home.hidden = false; }
+    else { home.hidden = true; city.replaceChildren($('#t-' + name).content.cloneNode(true)); city.hidden = false; initRails(city); }
+    const key = name === 'home' ? 'budapest' : name;
+    cur = name === 'home' ? (cache.home = cache.home || tripParts(home, key)) : tripParts(city, key);
+    return true;
+  }
+  const jump = (f) => { const was = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; f(); root.style.scrollBehavior = was; };
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1)), base = h.split('-')[0];
+    const name = CITIES.includes(base) ? base : 'home', changed = show(name);
+    if (changed && anim) layout();
+    const el = h && h !== base ? document.getElementById(h) : name === 'home' && h ? document.getElementById(h) : null;
+    if (changed) jump(() => (el ? el.scrollIntoView() : scrollTo(0, 0)));
+    if (changed && anim) { now = scrollY; draw(now); }
+    if (h === 'join') openJoin();
+  }
+  initRails(home);
+
+  // ---- the motion, only when the viewer has not asked for less ----
+  let H = 0, box = {}, now = 0, layout = () => {}, draw = () => {};
+  if (anim) {
+    const words = $('.words p');
+    words.innerHTML = words.textContent.split(' ').map((w) => `<i>${w}</i>`).join(' ');
+    const ws = $$('i', words);
+    const hero = $('.hero'), heroPh = $('.hero .ph'), heroImg = $('.hero img'), say = $('.hero .say'), go = $('.hero .go'), heroCr = $('.hero .cr');
+    // The sections with the phone. `at`: where each step begins (0 to 1).
+    const K = 626 / 393;
+    const APPS = $$('.app').map((el, n) => {
+      const kind = el.dataset.app, aps = Object.fromEntries($$('.ap', el).map((a) => [a.dataset.n, { el: a, roll: $('.roll', a), max: +a.dataset.max * K }]));
+      const segs = document.createElement('div');
+      segs.className = 'segs'; segs.setAttribute('aria-hidden', 'true');
+      $('.steps', el).append(segs);
+      const rings = $$('.ring', el).map((r) => ({ el: r, s: r.dataset.s === undefined ? -1 : +r.dataset.s, a: +r.dataset.a }));
+      return { el, n, kind, aps, segs, steps: $$('.step', el), body: $('.body3', el), device: $('.device', el), bar: $('.sbar', el), rings, now: -1 };
+    });
+    const QUIZ = [['q1a', 'q1b'], ['q2'], ['q3'], ['q4a', 'q4b'], ['q5a', 'q5b'], ['q6a', 'q6-2', 'q6-4', 'q6b'], ['q7'], ['q8'], ['q9']];
+    const QW = [1.7, 1, 1, 1, 1, 1.3, 1, 1, 1.5], QSUM = QW.reduce((a, b) => a + b, 0);
+    const QAT = QW.map((_, i) => QW.slice(0, i).reduce((a, b) => a + b, 0) / QSUM);
+    const LEGY = [181, 397, 613];
+    // Where each step of a section begins and how long it is (0 to 1).
+    const DAYAT = [0, 0.19, 0.38, 0.57, 0.77, 1], BUDAT = [0, 0.3, 0.74, 1];
+    const parts = (at) => at.slice(0, -1).map((v, n) => [v, at[n + 1] - v]);
+    const PARTS = { quiz: QAT.map((v, n) => [v, QW[n] / QSUM]), day: parts(DAYAT), budget: parts(BUDAT) };
+    APPS.forEach((a) => { a.segs.innerHTML = PARTS[a.kind].map(([, w]) => `<i style="--w:${w.toFixed(3)}"><b></b></i>`).join(''); a.fills = $$('b', a.segs); });
+    const SHOW = {
+      quiz(a, p) {
+        let i = 0;
+        QAT.forEach((v, n) => { if (p >= v) i = n; });
+        const len = QW[i] / QSUM, f = (p - QAT[i]) / len, slide = i === 0 ? 1 : io(sg(f, 0, 0.3));
+        for (const k in a.aps) a.aps[k].el.style.visibility = 'hidden';
+        const put = (step, dx, g) => {
+          const set = QUIZ[step], on = set.length === 1 ? 0 : Math.min(set.length - 1, Math.floor(sg(g, 0.4, 0.4) * (set.length - 1) + 0.5));
+          const s = a.aps[set[on]];
+          s.el.style.visibility = 'visible'; s.el.style.zIndex = step; s.el.style.transform = `translateX(${dx}%)`;
+          if (s.roll) s.roll.style.transform = `translateY(${-(step === 0 ? Math.min(250 * K, s.max) * io(sg(g, 0.08, 0.34)) : s.max * io(sg(g, 0.45, 0.4)))}px)`;
+        };
+        if (slide < 1) put(i - 1, 30 * slide, 1);
+        put(i, mix(-100, 0, slide), f);
+        // The ring around what was just chosen in this step: the latest one only.
+        let last = -1;
+        a.rings.forEach((r) => { if (r.s === i && f >= r.a && r.a > last) last = r.a; });
+        a.rings.forEach((r) => r.el.classList.toggle('on', r.s === i && r.a === last));
+        return i;
+      },
+      day(a, p) {
+        const s = a.aps.day2, at = [0.14, 0.33, 0.52];
+        let y = 0;
+        at.forEach((v, n) => { y = mix(y, LEGY[n] * K, io(sg(p, v, 0.1))); });
+        y = mix(y, s.max, io(sg(p, 0.73, 0.2)));
+        s.roll.style.transform = `translateY(${-Math.min(y, s.max)}px)`;
+        const i = p < at[0] + 0.05 ? 0 : p < at[1] + 0.05 ? 1 : p < at[2] + 0.05 ? 2 : p < 0.77 ? 3 : 4;
+        // The first stop, the three ways, then "החליפו".
+        a.rings.forEach((r, n) => r.el.classList.toggle('on', i === n && (n > 0 || p > 0.03) && (n < 4 || p > 0.8)));
+        return i;
+      },
+      budget(a, p) {
+        const i = p < 0.3 ? 0 : p < 0.74 ? 1 : 2, row = Math.floor((p - 0.3) / 0.11);
+        // The total, then each row, then the pencil.
+        a.rings.forEach((r, n) => r.el.classList.toggle('on', n === 0 ? i === 0 && p > 0.05 : n === 5 ? i === 2 && p > 0.78 : i === 1 && row === n - 1));
+        return i;
+      },
+    };
+    const end = $('.end'), endPic = $('.end picture'), player = $('.player');
+    const top = (e) => e.getBoundingClientRect().top + scrollY;
+    const fullH = () => (view === 'home' ? $('.hero .pin') : cur.stage).offsetHeight;
+    function measure() {
+      H = fullH();
+      if (view === 'home') {
+        const wide = innerWidth >= 900;
+        const room = wide ? H - 110 : H - APPS[0].device.offsetTop - 34;
+        const size = Math.max(0.24, Math.min(wide ? 0.62 : 0.6, room / 1391, (innerWidth - 60) / 660)).toFixed(4);
+        APPS.forEach((a) => a.el.style.setProperty('--s', size));
+        for (const [k, e] of Object.entries({ hero, words, end, player })) box[k] = { y: top(e), h: e.offsetHeight };
+        APPS.forEach((a) => { a.box = { y: top(a.el), h: a.el.offsetHeight }; });
+      }
+      cur.box.trip = { y: top(cur.trip), h: cur.trip.offsetHeight };
+      cur.box.map = { y: top(cur.mapsec), h: cur.mapsec.offsetHeight };
+      // The one clock stands exactly where each scene's own time is.
+      const t = $('time', cur.scenes[0]);
+      cur.clock.style.top = `${t.getBoundingClientRect().top - cur.stage.getBoundingClientRect().top}px`;
+    }
+    const through = (b, y) => cl((y - b.y) / Math.max(1, b.h - H));
+    function clip(kind, p) {
+      if (p >= 1) return 'none';
+      if (kind === 0) return `inset(${(1 - p) * 100}% 0 0 0)`;
+      if (kind === 1) return `circle(${p * 125}% at 78% 70%)`;
+      if (kind === 2) { const n = 5, pts = []; for (let i = 0; i < n; i++) { const q = cl(p * 1.8 - i * 0.2), x = (i * 100) / n, y = q * 100; pts.push(`${x}% 0%`, `${x}% ${y}%`, `${x + 100 / n + 0.1}% ${y}%`, `${x + 100 / n + 0.1}% 0%`); } return `polygon(${pts.join(',')})`; }
+      const x = mix(-60, 160, p);
+      return `polygon(0 0,${x}% 0,${x - 50}% 100%,0 100%)`;
+    }
+    function setScene(P, i) {
+      if (i === P.on) return;
+      P.on = i;
+      P.scenes.forEach((s, n) => s.classList.toggle('on', n === i));
+      const t = P.T[i].replace(':', '');
+      P.digits.forEach((d, n) => { d.style.transform = `translateY(${-10 * +t[n]}%)`; });
+    }
+    draw = (y) => {
+      const near = (b) => b && y > b.y - H * 1.4 && y < b.y + b.h + H * 0.4;
+      if (view === 'home') {
+        if (near(box.hero)) {
+          const p = io(sg(through(box.hero, y), 0.1, 0.9)), w = innerWidth >= 900;
+          heroPh.style.clipPath = `inset(${p * (w ? 13 : 16)}% ${p * (w ? 16 : 7)}% ${p * (w ? 13 : 20)}% round ${p * 44}px)`;
+          heroImg.style.transform = `scale(${mix(1.14, 1, p)})`;
+          const gone = sg(through(box.hero, y), 0.04, 0.42);
+          say.style.transform = `translateY(${-gone * 90}px)`; say.style.opacity = 1 - gone;
+          go.style.opacity = 1 - gone; go.style.visibility = gone >= 1 ? 'hidden' : 'visible'; heroCr.style.opacity = 1 - gone;
+        }
+        if (near(box.words)) { const p = (y + H * 0.82 - box.words.y) / (box.words.h * 0.9); ws.forEach((e, i) => { e.style.opacity = mix(0.16, 1, sg(p, i / ws.length, 0.12)); }); }
+        APPS.forEach((a) => {
+          if (!near(a.box)) return;
+          const p = through(a.box, y), enter = out(sg(y, a.box.y - H * 0.9, H * 1.1)), dir = a.n % 2 ? -1 : 1;
+          a.body.style.transform = `translateY(${mix(620, 0, enter)}px) perspective(2400px) rotateX(${mix(34, 4, enter)}deg) rotateY(${dir * (mix(-30, -10, enter) + p * 16)}deg) rotateZ(${dir * (mix(-8, 1.2, enter) - p * 1.4)}deg)`;
+          const i = SHOW[a.kind](a, p);
+          a.fills.forEach((b, n) => { const [s, w] = PARTS[a.kind][n]; b.style.transform = `scaleX(${cl((p - s) / w)})`; });
+          if (i !== a.now) { a.now = i; a.steps.forEach((e, n) => { e.classList.toggle('on', n === i); e.classList.toggle('past', n < i); }); }
+        });
+        if (near(box.player)) { const p = out(sg(y, box.player.y - H, H * 0.75)); player.style.transform = `scale(${mix(0.84, 1, p)}) rotate(${mix(-5, 0, p)}deg)`; }
+        if (near(box.end)) endPic.style.transform = `translateY(${mix(-7, 7, sg(y, box.end.y - H, H + box.end.h))}%)`;
+      }
+      const P = cur;
+      if (near(P.box.trip)) {
+        const f = through(P.box.trip, y) * P.N;
+        P.scenes.forEach((s, i) => {
+          const inn = i === 0 ? 1 : sg(f, i - 0.3, 0.42), seen = inn > 0 && f < i + 1.16;
+          s.style.visibility = seen ? 'visible' : 'hidden';
+          if (!seen) return;
+          s.style.clipPath = i === 0 ? 'none' : clip((i - 1) % 4, io(inn));
+          const k = cl((f - i + 0.3) / 1.4), push = io(sg(f, i + 0.7, 0.42));
+          P.pics[i].style.transform = `translate3d(${(i % 2 ? 1 : -1) * mix(-1.3, 1.3, k)}%,${-push * 4}%,0) scale(${mix(1.05, 1.15, k) + push * 0.04})`;
+        });
+        P.fills.forEach((b, i) => { b.style.transform = `scaleX(${cl(f - i)})`; });
+        setScene(P, cl(Math.floor(f + 0.12), 0, P.N - 1));
+      }
+      if (near(P.box.map)) {
+        const p = sg(y, P.box.map.y - H * 0.35, P.box.map.h - H * 0.85);
+        const line = sg(p, 0.14, 0.76), n = P.pins.length;
+        P.rt.style.strokeDashoffset = P.RL * (1 - line);
+        P.pins.forEach((e, i) => { const v = back(sg(line, i / n - 0.06, 0.14)); e.setAttribute('transform', `scale(${Math.max(0.001, v)})`); });
+        P.places.forEach((e, i) => e.classList.toggle('on', line > i / n - 0.02));
+        // The meter under the heading: one piece for each place, filling with the line.
+        P.mfills.forEach((b, i) => { b.style.transform = `scaleX(${cl(p < 0.14 ? 0 : line * n - i)})`; });
+      }
+    };
+    // A little behind the finger, so each movement is smooth. Far jumps are not.
+    let busy = false;
+    function tick() {
+      const d = scrollY - now;
+      now = Math.abs(d) < 0.4 || Math.abs(d) > H * 2.5 ? scrollY : now + d * 0.17;
+      draw(now);
+      if (now !== scrollY) requestAnimationFrame(tick); else busy = false;
+    }
+    const wake = () => { if (!busy) { busy = true; requestAnimationFrame(tick); } };
+    let lastW = 0;
+    layout = () => { measure(); measure(); now = scrollY; draw(now); };
+    // A phone's address bar changes only the height: no need to lay out again.
+    addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(fullH() - H) > 2) { lastW = innerWidth; layout(); } });
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('load', () => layout());
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout());
+  }
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>
