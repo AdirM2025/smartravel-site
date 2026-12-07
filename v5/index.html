@@ -45,6 +45,15 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .iphone>i.c{left:calc(var(--w)*-.007);top:38.2%;height:7.2%}
 .iphone>i.d{right:calc(var(--w)*-.007);top:31.4%;height:11.5%}
 
+/* Real thickness: the frame stacked in depth, so a turned phone shows its titanium side */
+.iphone.thick{transform-style:preserve-3d}
+.iphone.thick>.scr{transform:translateZ(.7px)}
+.iphone.thick>.island{transform:translateX(-50%) translateZ(1px)}
+.iphone.thick>.snd{transform:translateX(-50%) translateZ(3px)}
+.trio .l,.trio .r{animation:bob 6s ease-in-out infinite}
+.trio .r{animation-delay:-3s}
+@keyframes bob{50%{translate:0 -12px}}
+.iphone .ly{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(calc(var(--w) * -.105 * var(--i) / 14))}
 /* Top bar */
 .top{position:absolute;inset-inline:0;top:0;z-index:20;padding-block:22px;color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -64,10 +73,10 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .hero .cta{display:flex;gap:12px;margin-top:30px;justify-content:center;flex-wrap:wrap}
 .trio{--mx:0;--my:0;position:relative;height:clamp(520px,58vw,760px);margin-top:clamp(30px,4vw,56px)}
 .trio .iphone{position:absolute;left:50%;top:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.trio .mid{--w:clamp(230px,24vw,330px);z-index:3;transform:translateX(-50%) perspective(1800px) rotateY(calc(var(--mx) * 8deg)) rotateX(calc(var(--my) * -6deg))}
+.trio .mid{--w:clamp(230px,24vw,330px);z-index:3;transform:translateX(-50%) translateY(calc(var(--h,0) * -50px)) perspective(1800px) rotateY(calc(-14deg + var(--mx) * 14deg + var(--h,0) * 30deg)) rotateX(calc(4deg + var(--my) * -6deg))}
 .trio .l,.trio .r{--w:clamp(190px,19vw,270px);z-index:2;top:9%}
-.trio .l{transform:translateX(-128%) perspective(1800px) rotateY(calc(16deg + var(--mx) * 8deg)) rotateZ(-4deg)}
-.trio .r{transform:translateX(28%) perspective(1800px) rotateY(calc(-16deg + var(--mx) * 8deg)) rotateZ(4deg)}
+.trio .l{transform:translateX(calc(-128% - var(--h,0) * 30%)) perspective(1800px) rotateY(calc(16deg + var(--mx) * 8deg)) rotateZ(-4deg)}
+.trio .r{transform:translateX(calc(28% + var(--h,0) * 30%)) perspective(1800px) rotateY(calc(-16deg + var(--mx) * 8deg)) rotateZ(4deg)}
 .trio::after{content:"";position:absolute;inset:auto -10% 0;height:34%;z-index:4;background:linear-gradient(180deg,rgba(255,252,248,0),var(--bg) 85%);pointer-events:none}
 .chip{position:absolute;z-index:5;display:flex;gap:10px;align-items:center;padding:9px 18px 9px 10px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px -12px rgba(14,23,38,.35);color:var(--ink);font:600 15.5px var(--text);white-space:nowrap;text-align:start}
 .chip img{width:34px;height:34px;border-radius:10px;flex:none}
@@ -88,11 +97,12 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .dc .cr{position:absolute;top:10px;inset-inline-end:12px;font-size:10.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.5)}
 @media (max-width:980px){
   .trio{height:clamp(430px,118vw,560px)}
-  .trio .mid{--w:min(56vw,250px)}
+  .trio .mid{--w:min(56vw,250px);transform:translateX(-50%) perspective(1400px) rotateY(calc(-10deg + var(--h,0) * 22deg))}
   .trio .l,.trio .r{--w:min(44vw,195px);top:10%}
   .trio .l{transform:translateX(-112%) rotateZ(-5deg)}
   .trio .r{transform:translateX(12%) rotateZ(5deg)}
   .chip{font-size:13.5px;padding:7px 14px 7px 8px}.chip img{width:28px;height:28px}.chip small{font-size:12px}
+  .hero .cr{top:auto;bottom:8px}
   .chip.c1{top:auto;bottom:30%;inset-inline-start:auto;inset-inline-end:4%}
   .chip.c2{top:auto;bottom:16%;inset-inline-end:auto;inset-inline-start:4%}
   .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -190,7 +200,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .fstage:hover .iphone{transform:rotateY(0) rotateX(0)}
 .fstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .fstage .snd{position:absolute;z-index:3;bottom:7%;left:50%;transform:translateX(-50%);height:44px;padding-inline:18px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:700 15px var(--text);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-@media (max-width:700px){.scene .iphone{top:47%}}
+@media (max-width:700px){.scene .iphone{top:47%}.scene .one{--w:min(58vw,240px)}}
 @media (max-width:980px){.film .wrap{grid-template-columns:minmax(0,1fr)}.fstage{min-height:0;order:2}.ctext .cl{inset-inline:16px}}
 /* Steps: the real questionnaire, one smooth scroll */
 .steps{position:relative;height:calc(9 * 70svh + 100svh);background:var(--ink);color:#fff}
@@ -255,6 +265,16 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .fc p{color:#D5DAE2;margin-top:6px;font-size:16px}
 .fc .cr{position:absolute;top:10px;inset-inline-end:12px;z-index:2;font-size:10.5px;color:rgba(255,255,255,.75)}
 
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:50px;perspective:1600px}
+.shots figure{display:grid;justify-items:center;gap:22px;text-align:center}
+.shots .iphone{--w:min(270px,24vw);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.shots figure:nth-child(1) .iphone{transform:rotateY(14deg) rotateZ(-2deg)}
+.shots figure:nth-child(2) .iphone{transform:translateY(-24px)}
+.shots figure:nth-child(3) .iphone{transform:rotateY(-14deg) rotateZ(2deg)}
+.shots figure:hover .iphone{transform:translateY(-10px) rotateY(0)}
+.shots figcaption{font-size:16.5px;color:var(--ink-2);max-width:20em}
+.shots figcaption b{display:block;font:800 22px var(--display);color:var(--ink);margin-bottom:4px}
+@media (max-width:980px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 20px}.shots figure{scroll-snap-align:center}.shots .iphone{--w:min(230px,58vw)}}
 /* Join */
 .end{position:relative;color:#fff;overflow:hidden}
 .end>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -317,11 +337,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="sub">אומרים לאן ומתי, עונים על כמה שאלות, ותוך דקות יש טיול שלם: מה רואים, איפה אוכלים, איך מגיעים וכמה זה עולה. בעברית.</p>
     <div class="cta"><a class="btn" href="#join">שמרו לי מקום</a><a class="btn light" href="#film">צפו בסרטון</a></div>
     <div class="trio" aria-hidden="true">
-      <div class="iphone l"><div class="scr"><img src="img/q3-calendar-full.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-      <div class="iphone mid"><div class="scr"><img src="img/day.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-      <div class="iphone r"><div class="scr"><img src="img/q9.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-      <div class="chip c1"><img src="../img/icon.png" alt=""><span>העצירה הבאה: קמדן טאון<small>15:20 · 11 דקות ברכבת</small></span></div>
-      <div class="chip c2"><img src="../img/icon.png" alt=""><span>הכי זול ביום שני<small>טיסה הלוך ב־₪527</small></span></div>
+      <div class="iphone l"><div class="scr"><img src="img/home.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="iphone mid thick"><div class="scr"><img src="img/day.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="iphone r"><div class="scr"><img src="img/stay.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="chip c1"><img src="../img/icon.png" alt=""><span>העצירה הבאה: גשר המצודה<small>10:30 · 11 דקות הליכה</small></span></div>
+      <div class="chip c2"><img src="../img/icon.png" alt=""><span>המלון נסגר, 3 לילות<small>Tower Suites · ₪738 ללילה</small></span></div>
     </div>
   </div>
   <span class="cr">צילום: <bdi>a.canvas.of.light · CC BY 2.0</bdi></span>
@@ -370,7 +390,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="g"><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/langos-t.webp)"></i><i style="background-image:url(../img/margaret-t.webp)"></i><i style="background-image:url(../img/bridge-t.webp)"></i><i style="background-image:url(../img/finale-t.webp)"></i><i style="background-image:url(../img/hero-t.webp)"></i><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i></div>
       </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">38</span></div>
 
-      <div class="iphone one" id="oneApp"><div class="scr"><img src="img/q9.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="iphone one thick" id="oneApp"><div class="scr"><img src="img/day.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
     </div>
     <div class="ctext">
       <div class="cl"><h2>ככה מתכננים טיול היום.</h2><p>שבועות של חיפושים, ועדיין לא ברור מה עושים ביום השני.</p></div>
@@ -390,7 +410,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="btn" href="#join">גם אני רוצה כזה</a>
     </div>
     <div class="fstage">
-      <div class="iphone"><div class="scr"><video id="filmv" src="../film.mp4" poster="../img/poster.webp" muted playsinline loop preload="none" aria-label="סרטון: טיול של שמונה ימים בבודפשט נבנה באפליקציה"></video></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><button class="snd" id="snd" type="button">🔊 עם סאונד</button></div>
+      <div class="iphone thick"><div class="scr"><video id="filmv" src="../film.mp4" poster="../img/poster.webp" muted playsinline loop preload="none" aria-label="סרטון: טיול של שמונה ימים בבודפשט נבנה באפליקציה"></video></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><button class="snd" id="snd" type="button">🔊 עם סאונד</button></div>
     </div>
   </div>
 </section>
@@ -403,7 +423,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <ol class="slist" id="slist"></ol>
     </div>
     <div class="stage"><span class="glow"></span>
-      <div class="iphone" id="stepPhone"><div class="scr" id="stepScr"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="iphone thick" id="stepPhone"><div class="scr" id="stepScr"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
     </div>
   </div>
 </section>
@@ -422,14 +442,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="intrip wrap">
   <div class="head"><h2>וכשאתם כבר שם, הוא איתכם.</h2><p>התוכנית לא נשארת בקובץ. היא חיה בטלפון, משתנה כשאתם משנים, ויודעת מה הדבר הבא.</p></div>
-  <div class="cards3">
-    <div class="fc"><img class="bg" src="../img/langos-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Dezidor · CC BY 3.0</bdi></span>
-      <div class="chat"><span class="me">תוסיף מקום לצהריים ליד הפרלמנט</span><span>מצאתי לאנגוש מעולה 6 דקות הליכה משם. להוסיף ל-14:00?</span></div>
-      <h3>עוזר אישי</h3><p>מבקשים במילים, והוא משנה את הטיול בשבילכם.</p></div>
-    <div class="fc"><img class="bg" src="../img/bridge-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Perituss · CC0</bdi></span>
-      <h3>מה עכשיו, מה הבא</h3><p>העצירה הבאה, השעה שלה, וכמה דקות הליכה או נסיעה עד אליה.</p></div>
-    <div class="fc"><img class="bg" src="../img/baths-t.webp" alt="" loading="lazy"><span class="cr">צילום: <bdi>Christine Zenino · CC BY 2.0</bdi></span>
-      <h3>תקציב בלי הפתעות</h3><p>כמה כל הטיול יעלה, לפי מחירים אמיתיים, עוד לפני שיוצאים.</p></div>
+  <div class="shots">
+    <figure><div class="iphone thick"><div class="scr"><img src="img/home.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>הכול במקום אחד</b>הטיסות, המלון, ומה עוד נשאר לסגור לפני שיוצאים.</figcaption></figure>
+    <figure><div class="iphone thick"><div class="scr"><img src="img/chat.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>עוזר אישי</b>שואלים במילים, והוא עונה לפי הטיול שלכם.</figcaption></figure>
+    <figure><div class="iphone thick"><div class="scr"><img src="img/stay.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>מלונות במחיר אמיתי</b>מחיר ללילה, דירוג ומרחק מהמרכז, ובוחרים בלחיצה.</figcaption></figure>
   </div>
 </section>
 
@@ -485,6 +501,9 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const progressOf = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Thickness: 14 frame layers behind each thick phone, darker toward the back.
+document.querySelectorAll('.iphone.thick').forEach((ph) => { let h = ''; for (let i = 14; i >= 1; i--) { const t = 1 - i / 14 * .45; h += `<b class="ly" style="--i:${i};background:linear-gradient(90deg,rgb(${120 * t},${123 * t},${128 * t}),rgb(${222 * t},${224 * t},${228 * t}) 50%,rgb(${120 * t},${123 * t},${128 * t}))"></b>`; } ph.insertAdjacentHTML('afterbegin', h); });
+const trio = document.querySelector('.trio');
 // Steps: the list beside the phone, and every screen stacked inside it.
 const slist = document.getElementById('slist'), scr = document.getElementById('stepScr'), phone = document.getElementById('stepPhone');
 slist.innerHTML = STEPS.map(([, h, p], i) => `<li><b>${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
@@ -500,6 +519,7 @@ const cardEls = [...cards.children], fills = [...daybar.querySelectorAll('i')];
 const stepsSec = document.getElementById('steps'), daySec = document.getElementById('day');
 let lastStep = -1, lastStop = -1;
 function frame() {
+  trio.style.setProperty('--h', clamp(scrollY / innerHeight, 0, 1).toFixed(3));
   // Questionnaire: continuous, no jumps. Each screen fades and slides by the exact scroll fraction.
   const f = progressOf(stepsSec) * (STEPS.length - 1);
   shots.forEach((img, i) => { const d = clamp(i - f, -1, 1); img.style.zIndex = d > 0 ? 2 : 1; img.style.visibility = Math.abs(d) >= 1 ? 'hidden' : 'visible'; img.style.transform = d > 0 ? `translateX(${-d * 100}%)` : `translateX(${-d * 30}%)`; img.style.filter = d < 0 ? `brightness(${1 + d * .25})` : 'none'; img.style.boxShadow = d > 0 ? '20px 0 40px rgba(0,0,0,.25)' : 'none'; });
