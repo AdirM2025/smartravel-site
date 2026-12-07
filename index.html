@@ -63,7 +63,7 @@ picture,picture img{display:block}
 }
 
 /* 2 the sentence */
-.words{padding-block:clamp(90px,17vw,230px)}
+.words{padding-block:clamp(90px,17vw,230px)}.nomore{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin-bottom:clamp(30px,4vw,56px)}.nm{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 22px;border:1px solid var(--line);border-radius:22px;background:#fff;min-width:clamp(92px,12vw,150px);transition:opacity .6s,transform .6s}.nm svg{width:clamp(36px,4.5vw,56px);height:auto;fill:none;stroke:var(--ink-2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.nm b{font:600 clamp(13px,1.3vw,17px) 'Assistant',system-ui,sans-serif;color:var(--ink-2)}.nm::after{content:"";position:absolute;inset-inline:10%;top:50%;height:3px;border-radius:3px;background:var(--accent);transform:rotate(-14deg) scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.nomore.x .nm::after{transform:rotate(-14deg) scaleX(1)}.nomore.x .nm{opacity:.55;transform:scale(.96)}.nomore.x .nm:nth-child(2)::after{transition-delay:.18s}.nomore.x .nm:nth-child(3)::after{transition-delay:.36s}@media (prefers-reduced-motion:reduce){.nm,.nm::after{transition:none}}
 .words p{font:600 clamp(24px,3.1vw,44px)/1.45 'Assistant',system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink-2);max-width:24em;margin-inline:auto;text-align:center;text-wrap:balance}
 .words i{font-style:normal}
 
@@ -275,7 +275,7 @@ footer li{direction:ltr;text-align:right;overflow-wrap:anywhere}
   <span class="cr">צילום: <bdi>a.canvas.of.light · CC BY 2.0</bdi></span>
 </div></section>
 
-<section class="words wrap"><p>בלי עשרים טאבים פתוחים, בלי לשאול בקבוצות ובלי אקסל. מספרים מה אתם אוהבים, ומקבלים טיול שנבנה סביבכם, מהבוקר הראשון ועד הערב האחרון.</p></section>
+<section class="words wrap"><div class="nomore" aria-hidden="true"><span class="nm"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="30" rx="5"/><path d="M4 18h40M10 10v-4h10v4M22 10v-4h10v4M34 10v-4h8v4"/></svg><b>20 טאבים</b></span><span class="nm"><svg viewBox="0 0 48 48"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H16l-8 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M40 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-7-5H22"/></svg><b>קבוצות</b></span><span class="nm"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M6 16h36M6 26h36M6 34h36M18 6v36M30 6v36"/></svg><b>אקסל</b></span></div><p>בלי עשרים טאבים פתוחים, בלי לשאול בקבוצות ובלי אקסל. מספרים מה אתם אוהבים, ומקבלים טיול שנבנה סביבכם, מהבוקר הראשון ועד הערב האחרון.</p></section>
 
 <section class="app" id="how" style="--len:760" data-app="quiz"><div class="pin wrap">
   <div class="steps"><div class="step on"><small>שלב 1 מתוך 9</small><h2 class="mid">לאן טסים?</h2><p class="lead">עיר אחת או כמה ברצף. ומה הסיפור? ירח דבש, משפחה או חבר׳ה.</p></div><div class="step"><small>שלב 2 מתוך 9</small><h2 class="mid">כבר יש טיסות?</h2><p class="lead">מוסיפים אותן, והיום הראשון מתחיל בדיוק כשנוחתים.</p></div><div class="step"><small>שלב 3 מתוך 9</small><h2 class="mid">מתי יוצאים?</h2><p class="lead">תאריכים מדויקים או גמישים, ומתי הכי שווה לטוס.</p></div><div class="step"><small>שלב 4 מתוך 9</small><h2 class="mid">עם מי טסים?</h2><p class="lead">זוג, משפחה עם ילדים או חבר׳ה. כל אחד מקבל טיול אחר.</p></div><div class="step"><small>שלב 5 מתוך 9</small><h2 class="mid">באיזה קצב?</h2><p class="lead">מבטן־גב ועד לחרוש את העיר. אתם קובעים.</p></div><div class="step"><small>שלב 6 מתוך 9</small><h2 class="mid">מה מדליק אתכם?</h2><p class="lead">היסטוריה, אוכל, טבע או חיי לילה. המסלול נבנה סביב זה.</p></div><div class="step"><small>שלב 7 מתוך 9</small><h2 class="mid">בלי פשרות</h2><p class="lead">שבת, כשרות, תפילות, נגישות ואלרגיות. הכול נכנס לתכנון.</p></div><div class="step"><small>שלב 8 מתוך 9</small><h2 class="mid">איפה ישנים?</h2><p class="lead">מלון, דירה או וילה, בתקציב שמתאים לכם.</p></div><div class="step"><small>שלב 9 מתוך 9</small><h2 class="mid">כמה זה יעלה?</h2><p class="lead">עוד לפני שמזמינים: טיסות, לינה, אוכל ואטרקציות.</p></div></div>
@@ -629,3 +629,4 @@ footer li{direction:ltr;text-align:right;overflow-wrap:anywhere}
   route();
 })();
 </script>
+<script>(()=>{const n=document.querySelector('.nomore');if(!n)return;new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){n.classList.add('x');o.disconnect();}})},{threshold:.6}).observe(n);})();</script>
