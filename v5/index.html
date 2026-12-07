@@ -275,6 +275,21 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .shots figcaption{font-size:16.5px;color:var(--ink-2);max-width:20em}
 .shots figcaption b{display:block;font:800 22px var(--display);color:var(--ink);margin-bottom:4px}
 @media (max-width:980px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 20px}.shots figure{scroll-snap-align:center}.shots .iphone{--w:min(230px,58vw)}}
+.sport{background:#0E1726;color:#fff;padding-block:clamp(70px,8vw,120px);overflow:hidden}
+.sport .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.sport h2{font-size:clamp(34px,4vw,58px)}
+.sport .head p{font-size:19px;color:#C4CAD3}
+.sport .shots figcaption{color:#C4CAD3}.sport .shots figcaption b{color:#fff}
+.tools{padding-block:clamp(70px,8vw,120px)}
+.tools .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
+.stage2{display:grid;place-items:center;perspective:1600px}
+.stage2 .iphone{--w:min(300px,60vw);transform:rotateY(16deg) rotateZ(-2deg)}
+.tools h2{font-size:clamp(34px,4vw,58px)}
+.tools p.lead{margin-top:14px;font-size:19px;color:var(--ink-2)}
+.tl{list-style:none;margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.tl li{display:flex;align-items:center;gap:10px;font:600 16px var(--text);padding:10px 16px 10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(14,23,38,.25)}
+.tl i{flex:none;width:12px;height:12px;border-radius:50%}
+@media (max-width:980px){.sport .head,.tools .wrap{grid-template-columns:minmax(0,1fr)}.stage2{order:2}}
 /* Join */
 .end{position:relative;color:#fff;overflow:hidden}
 .end>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -326,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="../img/icon.png" alt="">SmarTravel</a>
-  <nav><a href="#film">הסרטון</a><a href="#steps">איך זה עובד</a><a href="#day">יום בטיול</a><a class="cta" href="#join">רשימת המתנה</a></nav>
+  <nav><a href="#film">הסרטון</a><a href="#sport">ספורט</a><a href="#steps">איך זה עובד</a><a href="#day">יום בטיול</a><a class="cta" href="#join">רשימת המתנה</a></nav>
 </div></header>
 
 <main>
@@ -340,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="iphone l"><div class="scr"><img src="img/home.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
       <div class="iphone mid thick"><div class="scr"><img src="img/day.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
       <div class="iphone r"><div class="scr"><img src="img/stay.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-      <div class="chip c1"><img src="../img/icon.png" alt=""><span>העצירה הבאה: גשר המצודה<small>10:30 · 11 דקות הליכה</small></span></div>
+      <div class="chip c1"><img src="../img/icon.png" alt=""><span>העצירה הבאה: גני ויקטוריה<small>17:45 · 11 דקות הליכה</small></span></div>
       <div class="chip c2"><img src="../img/icon.png" alt=""><span>המלון נסגר, 3 לילות<small>Tower Suites · ₪738 ללילה</small></span></div>
     </div>
   </div>
@@ -446,6 +461,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure><div class="iphone thick"><div class="scr"><img src="img/home.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>הכול במקום אחד</b>הטיסות, המלון, ומה עוד נשאר לסגור לפני שיוצאים.</figcaption></figure>
     <figure><div class="iphone thick"><div class="scr"><img src="img/chat.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>עוזר אישי</b>שואלים במילים, והוא עונה לפי הטיול שלכם.</figcaption></figure>
     <figure><div class="iphone thick"><div class="scr"><img src="img/stay.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>מלונות במחיר אמיתי</b>מחיר ללילה, דירוג ומרחק מהמרכז, ובוחרים בלחיצה.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sport" id="sport">
+  <div class="wrap">
+    <div class="head"><h2>משחק של צ׳לסי?<br>מוסיפים בלחיצה.</h2><p>האפליקציה מוצאת משחקי כדורגל, כדורסל וטניס בעיר ובתאריכים של הטיול, ומכניסה אותם למסלול, עם הדרך לאצטדיון.</p></div>
+    <div class="shots">
+      <figure><div class="iphone thick"><div class="scr"><img src="img/sport-teams.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>בוחרים קבוצה</b>ריאל, ברצלונה, ארסנל ועוד, או ליגה שלמה.</figcaption></figure>
+      <figure><div class="iphone thick"><div class="scr"><img src="img/sport-match.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>רואים מה יש בתאריכים שלכם</b>צ׳לסי נגד ארסנל, שבת, סטמפורד ברידג׳. ואיך מגיעים.</figcaption></figure>
+      <figure><div class="iphone thick"><div class="scr"><img src="img/sport-day.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><figcaption><b>והמשחק כבר במסלול</b>בשעה שלו, עם הדרך מהעצירה הקודמת ולבאה.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wrap">
+    <div class="stage2"><div class="iphone thick"><div class="scr"><img src="img/more.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div>
+    <div>
+      <h2>ועוד 20 כלים,<br>באותה אפליקציה.</h2>
+      <p class="lead">כל מה שמחפשים לפני הטיול ובמהלכו, בלי לפתוח עוד אפליקציה.</p>
+      <ul class="tl"><li><i style="background:#22A35A"></i>תקציב</li><li><i style="background:#2F7BF5"></i>גלה מסעדות ואטרקציות</li><li><i style="background:#1AA39A"></i>שיחון בשפת היעד</li><li><i style="background:#8B5CF6"></i>אירועים ומופעים</li><li><i style="background:#0F8A5F"></i>אירועי ספורט</li><li><i style="background:#16A3C9"></i>מדריך שדה התעופה</li><li><i style="background:#F08A1C"></i>מדריך יעד</li><li><i style="background:#5B6475"></i>אישורי הזמנה</li><li><i style="background:#6366F1"></i>טפסי כניסה</li><li><i style="background:#E0457B"></i>תמונות מהטיול</li><li><i style="background:#334155"></i>השכרת רכב</li><li><i style="background:#E4572E"></i>הסעה משדה התעופה</li><li><i style="background:#C026D3"></i>החזר מע"מ</li><li><i style="background:#0EA5B7"></i>eSIM</li><li><i style="background:#5B3FD0"></i>בית כנסת קרוב</li><li><i style="background:#DC2626"></i>ביטחון בחו"ל</li><li><i style="background:#16A34A"></i>ביטוח נסיעות</li><li><i style="background:#CA8A04"></i>ממיר מטבע</li><li><i style="background:#3B9BE8"></i>מזג אוויר ביעד</li><li><i style="background:#A16207"></i>מה לארוז</li></ul>
+    </div>
   </div>
 </section>
 
