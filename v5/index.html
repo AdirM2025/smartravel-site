@@ -35,14 +35,14 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 /* iPhone 18 Pro, drawn: natural titanium band, black border, Dynamic Island, side buttons */
 .iphone{--w:300px;position:relative;width:var(--w);aspect-ratio:1206/2622;padding:calc(var(--w)*.032);border-radius:calc(var(--w)*.165);background:linear-gradient(135deg,#ECE8E2 0%,#A8A49E 22%,#6F6C67 48%,#B8B4AE 74%,#E2DED8 100%);box-shadow:inset 0 0 0 calc(var(--w)*.004) rgba(255,255,255,.6),inset 0 0 0 calc(var(--w)*.009) #55524E,0 calc(var(--w)*.12) calc(var(--w)*.22) calc(var(--w)*-.06) rgba(8,12,20,.55);box-sizing:content-box}
 .iphone .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.135);overflow:hidden;background:#000;box-shadow:0 0 0 calc(var(--w)*.012) #050505}
-.iphone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.iphone .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .iphone .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 28%);pointer-events:none}
 .iphone .island{position:absolute;z-index:2;top:calc(var(--w)*.035);left:50%;width:calc(var(--w)*.3);height:calc(var(--w)*.088);transform:translateX(-50%);border-radius:99px;background:#000}
-.iphone i{position:absolute;width:calc(var(--w)*.012);border-radius:3px;background:linear-gradient(90deg,#77736E,#C9C5BF)}
-.iphone i.a{left:calc(var(--w)*-.01);top:18%;height:5%}
-.iphone i.b{left:calc(var(--w)*-.01);top:26%;height:10%}
-.iphone i.c{left:calc(var(--w)*-.01);top:38%;height:10%}
-.iphone i.d{right:calc(var(--w)*-.01);top:30%;height:15%}
+.iphone>i{position:absolute;width:calc(var(--w)*.012);border-radius:3px;background:linear-gradient(90deg,#77736E,#C9C5BF)}
+.iphone>i.a{left:calc(var(--w)*-.01);top:18%;height:5%}
+.iphone>i.b{left:calc(var(--w)*-.01);top:26%;height:10%}
+.iphone>i.c{left:calc(var(--w)*-.01);top:38%;height:10%}
+.iphone>i.d{right:calc(var(--w)*-.01);top:30%;height:15%}
 
 /* Top bar */
 .top{position:absolute;inset-inline:0;top:0;z-index:20;padding-block:22px;color:#fff}
@@ -64,46 +64,104 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .hero .proof{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
 .hero .proof div{font:500 15px var(--text);color:#D5DAE2}
 .hero .proof b{display:block;font:800 30px var(--display);color:#fff}
-.duo{position:relative;height:min(74svh,700px);perspective:1600px}
+.duo{position:relative;height:min(74svh,700px);transform-style:preserve-3d;transition:transform .4s ease-out}
+.hero .wrap{perspective:1600px}
 .duo .iphone{position:absolute;top:50%;left:50%}
 .duo .back{--w:min(15.5vw,230px);transform:translate(-95%,-52%) rotateY(18deg) rotateZ(-6deg);filter:brightness(.92)}
 .duo .front{--w:min(18vw,272px);transform:translate(-18%,-46%) rotateY(-14deg) rotateZ(3deg)}
 .hero .cr{position:absolute;z-index:2;bottom:10px;inset-inline-end:14px;font-size:11px;color:rgba(255,255,255,.7)}
 
-/* Before: how a trip is planned today */
-.before{padding-block:clamp(60px,7vw,100px);background:var(--bg)}
-.before .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:center}
-.before h2{font-size:clamp(36px,3.8vw,56px)}
-.before p.lead{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--ink-2);max-width:30em}
-.before ul{list-style:none;margin-top:28px;display:grid;gap:14px}
-.before li{display:flex;gap:14px;align-items:center;font:600 18px var(--text)}
-.before li img{width:34px;height:34px;flex:none}
-.before li span{color:var(--ink-3);font-weight:500}
-.mess{position:relative;height:clamp(420px,42vw,560px)}
-.win{position:absolute;background:#fff;border-radius:20px;box-shadow:0 24px 50px -28px rgba(14,23,38,.45),0 0 0 1px rgba(14,23,38,.06);padding:16px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.win .h{display:flex;gap:10px;align-items:center;font:700 15px var(--text)}
-.win .h img{width:28px;height:28px}
-.win .badge{margin-inline-start:auto;background:#FF3B30;color:#fff;font:800 12px var(--text);border-radius:99px;padding:3px 8px}
-.win .row{height:9px;border-radius:9px;background:var(--sunk);margin-top:10px}
-.win.chrome{width:58%;top:4%;inset-inline-end:0;transform:rotate(-3deg)}
-.win.chrome .tabs{display:flex;gap:4px;margin-top:10px}
-.win.chrome .tabs b{flex:1;height:22px;border-radius:7px 7px 0 0;background:var(--sunk)}
-.win.chrome .tabs b:nth-child(3){background:#E8F0FE}
-.win.wa{width:46%;top:34%;inset-inline-start:2%;transform:rotate(4deg)}
-.win.wa .bub{margin-top:8px;padding:8px 10px;border-radius:12px;background:#DCF8C6;font:500 14px var(--text);width:fit-content;max-width:90%}
-.win.wa .bub.o{background:var(--sunk);margin-inline-start:auto}
-.win.fb{width:44%;top:48%;inset-inline-end:6%;transform:rotate(-5deg)}
-.win.xl{width:52%;bottom:0;inset-inline-start:16%;transform:rotate(2deg)}
-.win.xl .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:10px}
-.win.xl .grid b{height:16px;background:#E9F3EC;border-radius:2px}
-.win.xl .grid b:nth-child(-n+5){background:#1D6F42;opacity:.75}
-.win.ig{width:30%;top:0;inset-inline-start:8%;transform:rotate(-7deg)}
-.win.ig .ph{height:90px;border-radius:12px;margin-top:10px;background:url(../img/parliament-t.webp) center/cover}
-.mess.calm .win{opacity:.22;transform:scale(.9) rotate(0)}
-.mess .answer{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .9s .25s,transform .9s .25s}
-.mess.calm .answer{opacity:1;transform:none}
-.mess .answer .iphone{--w:min(230px,40vw)}
-
+/* Chaos to one: five phones, each open on the old way of planning, fly in and merge into SmarTravel */
+.chaos{position:relative;height:520svh;background:radial-gradient(120% 80% at 50% 40%,#1A2740 0%,#0B111D 70%);color:#fff}
+.chaos .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%}
+.scene .iphone{position:absolute;top:42%;left:50%;margin:0;will-change:transform,opacity;transform-origin:50% 50%}
+.scene .app{--w:clamp(118px,15vw,215px)}
+.scene .one{--w:clamp(170px,19vw,265px);z-index:5}
+.scene .badge{position:absolute;z-index:4;top:calc(var(--w)*-.03);right:calc(var(--w)*-.05);min-width:calc(var(--w)*.17);height:calc(var(--w)*.17);padding-inline:calc(var(--w)*.04);border-radius:99px;background:#FF3B30;color:#fff;font:800 calc(var(--w)*.08)/calc(var(--w)*.17) var(--text);text-align:center;box-shadow:0 4px 12px rgba(255,59,48,.5);animation:pop 2.6s infinite}
+@keyframes pop{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.25)}86%{transform:scale(.95)}}
+.chaos .glow{position:absolute;left:50%;top:42%;width:60vmin;height:60vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,53,0,.45),rgba(255,53,0,0) 65%);opacity:0;pointer-events:none}
+.ctext{position:absolute;inset-inline:0;bottom:clamp(28px,6svh,70px);text-align:center;padding-inline:20px;pointer-events:none}
+.ctext .cl{position:absolute;inset-inline:20px;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.ctext .cl.on{opacity:1;transform:none}
+.ctext h2{font-size:clamp(34px,5vw,72px);font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.ctext p{margin:12px auto 0;max-width:34em;font-size:clamp(17px,1.5vw,21px);color:#C9D0DB;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.ctext .cl.last h2{color:#fff}
+.ctext .cl.last em{font-style:normal;color:#FF6A3D}
+/* Screens of the five apps: drawn at the screen's own scale (cqw) */
+.ui{position:absolute;inset:0;container-type:size;font-family:var(--text);direction:rtl;overflow:hidden;font-size:4.6cqw;line-height:1.3;color:#111}
+.ui .sb{height:13cqw;display:flex;align-items:flex-end;justify-content:space-between;padding:0 8cqw 1.5cqw;font:700 4.4cqw var(--text)}
+.ui.wa{background:#EFE7DE}
+.wa .sb{background:#fff}
+.wa .bar{display:flex;align-items:center;gap:3cqw;padding:2cqw 4cqw 3cqw;background:#fff;border-bottom:1px solid #e3e3e3}
+.wa .av{width:10cqw;height:10cqw;border-radius:50%;background:url(../img/parliament-t.webp) center/cover}
+.wa .bar b{display:block;font-size:4.6cqw}.wa .bar small{font-size:3.4cqw;color:#667}
+.wa .msgs{padding:3cqw;display:flex;flex-direction:column;gap:2.2cqw}
+.wa .m{background:#fff;border-radius:3cqw;padding:1.8cqw 3cqw;max-width:80%;align-self:flex-start;font-size:4.1cqw;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.wa .m i{display:block;font-style:normal;font-weight:700;font-size:3.4cqw}
+.wa .m.me{align-self:flex-end;background:#D9FDD3}
+.wa .m s{display:block;text-decoration:none;font-size:2.8cqw;color:#889;text-align:left}
+.ui.xl{background:#fff}
+.xl .sb{background:#107C41;color:#fff}
+.xl .rib{background:#107C41;color:#fff;padding:1cqw 4cqw 3cqw;font:700 4cqw var(--text);display:flex;gap:2cqw;align-items:center}
+.xl .rib img{width:7cqw;height:7cqw;background:#fff;border-radius:1.5cqw;padding:.6cqw}
+.xl .fx{border-bottom:1px solid #ddd;padding:1.6cqw 3cqw;font:500 3.6cqw ui-monospace,monospace;color:#444;direction:ltr;text-align:left}
+.xl table{width:100%;border-collapse:collapse;font-size:3.5cqw;table-layout:fixed}
+.xl th{background:#F3F3F3;color:#555;font-weight:600;border:1px solid #DADADA;height:6cqw}
+.xl td{border:1px solid #E1E1E1;height:8.6cqw;padding:0 1.2cqw;white-space:nowrap;overflow:hidden}
+.xl td.r{background:#FFC7CE;color:#9C0006}.xl td.y{background:#FFEB9C;color:#7A5B00}
+.xl .tabs{position:absolute;bottom:0;inset-inline:0;display:flex;gap:1cqw;padding:2cqw 2cqw 6cqw;background:#F3F3F3;font-size:3.3cqw}
+.xl .tabs span{padding:1cqw 2.4cqw;background:#fff;border:1px solid #ddd}
+.xl .tabs span.on{color:#107C41;font-weight:700;border-bottom:2px solid #107C41}
+.ui.fb{background:#F0F2F5}
+.fb .sb{background:#fff}
+.fb .top2{background:#fff;padding:1cqw 4cqw 3cqw;display:flex;align-items:center;justify-content:space-between}
+.fb .top2 img{width:9cqw;height:9cqw}
+.fb .top2 b{font:800 6cqw var(--display);color:#0866FF;direction:ltr}
+.fb .grp{background:#fff;margin-top:1.5cqw;padding:3cqw 4cqw;font-weight:700;font-size:4.4cqw}
+.fb .grp small{display:block;font-weight:500;color:#65676B;font-size:3.4cqw}
+.fb .post{background:#fff;margin-top:1.5cqw;padding:3cqw 4cqw}
+.fb .who{display:flex;gap:2.4cqw;align-items:center;font-weight:700;font-size:4cqw}
+.fb .who span{width:8.5cqw;height:8.5cqw;border-radius:50%;background:#C9D6E8}
+.fb .who small{display:block;font-weight:500;color:#65676B;font-size:3.1cqw}
+.fb .post p{margin-top:2cqw;font-size:4.3cqw}
+.fb .re{display:flex;justify-content:space-between;color:#65676B;font-size:3.4cqw;margin-top:2.4cqw;padding-top:2cqw;border-top:1px solid #E4E6EB}
+.fb .c{margin:2cqw 4cqw 0;background:#E4E6EB;border-radius:4cqw;padding:1.8cqw 3cqw;font-size:3.8cqw;width:fit-content;max-width:85%}
+.fb .c b{display:block;font-size:3.4cqw}
+.ui.ch{background:#202124;color:#E8EAED}
+.ch .sb{color:#fff}
+.ch .hd{display:flex;justify-content:space-between;align-items:center;padding:2cqw 5cqw 3cqw;font-size:4.2cqw}
+.ch .hd img{width:8cqw;height:8cqw}
+.ch .hd b{border:2px solid #E8EAED;border-radius:1.6cqw;padding:0 1.6cqw;font-size:3.8cqw}
+.ch .tg{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:0 4cqw}
+.ch .tg div{background:#35363A;border-radius:3cqw;overflow:hidden;font-size:3.1cqw;line-height:1.2}
+.ch .tg p{padding:1.6cqw 2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .tg i{display:block;height:19cqw;background-size:cover;background-position:center}
+.ch .tg div.on{outline:2px solid #8AB4F8}
+.ui.ig{background:#fff}
+.ig .hd{display:flex;align-items:center;gap:2.4cqw;padding:2cqw 4cqw 3cqw;font-weight:800;font-size:5cqw}
+.ig .hd img{width:8cqw;height:8cqw}
+.ig .hd small{margin-inline-start:auto;font-weight:500;color:#737373;font-size:3.6cqw}
+.ig .g{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw}
+.ig .g i{aspect-ratio:1;background-size:cover;background-position:center;position:relative}
+.ig .g i::after{content:"";position:absolute;top:1.5cqw;left:1.5cqw;width:3cqw;height:3.6cqw;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+/* The film inside an iPhone */
+.film{background:var(--bg);padding-block:clamp(60px,7vw,110px);overflow:hidden}
+.film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.film h2{font-size:clamp(36px,4.4vw,64px)}
+.film p.lead{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--ink-2);max-width:28em}
+.film ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.film li{display:flex;gap:12px;align-items:baseline;font:600 18px var(--text)}
+.film li b{color:var(--accent);font:800 16px var(--display);min-width:2.2em}
+.film .btn{margin-top:30px}
+.fstage{position:relative;display:grid;place-items:center;perspective:1600px;min-height:min(80svh,720px)}
+.fstage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FFE1D4,rgba(255,225,212,0) 65%)}
+.fstage .iphone{--w:min(330px,70vw,calc(76svh * .45));transform:rotateY(-12deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fstage:hover .iphone{transform:rotateY(0) rotateX(0)}
+.fstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.fstage .snd{position:absolute;z-index:3;bottom:7%;left:50%;transform:translateX(-50%);height:44px;padding-inline:18px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:700 15px var(--text);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@media (max-width:700px){.scene .iphone{top:47%}}
+@media (max-width:980px){.film .wrap{grid-template-columns:minmax(0,1fr)}.fstage{min-height:0;order:2}.ctext .cl{inset-inline:16px}}
 /* Steps: the real questionnaire, one smooth scroll */
 .steps{position:relative;height:calc(9 * 70svh + 100svh);background:var(--ink);color:#fff}
 .steps .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,90px)}
@@ -224,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="../img/icon.png" alt="">SmarTravel</a>
-  <nav><a href="#steps">איך זה עובד</a><a href="#day">יום בטיול</a><a class="cta" href="#join">רשימת המתנה</a></nav>
+  <nav><a href="#film">הסרטון</a><a href="#steps">איך זה עובד</a><a href="#day">יום בטיול</a><a class="cta" href="#join">רשימת המתנה</a></nav>
 </div></header>
 
 <main>
@@ -233,9 +291,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h1>אתם אורזים.<br>אנחנו מתכננים.</h1>
-      <p class="sub">מתכנן הטיולים הראשון שמדבר עברית. עונים על כמה שאלות, ומקבלים טיול שלם: מה רואים, איפה אוכלים ואיך מגיעים, שעה אחרי שעה.</p>
+      <p class="sub">אומרים לאן ומתי, עונים על כמה שאלות, ותוך דקות יש טיול שלם: מה רואים, איפה אוכלים, איך מגיעים וכמה זה עולה. בעברית, ובדיוק בשבילכם.</p>
       <div class="cta"><a class="btn" href="#join">שמרו לי מקום</a><a class="btn light" href="#steps">איך זה עובד</a></div>
-      <div class="proof"><div><b>9</b>שאלות קצרות</div><div><b>דקות</b>עד שהטיול מוכן</div><div><b>בכל רגע</b>עוזר אישי בטיול</div></div>
+      <div class="proof"><div><b>9</b>שאלות, וזהו</div><div><b>דקות</b>והטיול מוכן</div><div><b>בכל שעה</b>עוזר אישי בזמן הטיול</div></div>
     </div>
     <div class="duo" aria-hidden="true">
       <div class="iphone back"><div class="scr"><img src="img/q3-calendar-full.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
@@ -245,25 +303,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <span class="cr">צילום: <bdi>a.canvas.of.light · CC BY 2.0</bdi></span>
 </section>
 
-<section class="before" id="before">
+<section class="chaos" id="chaos" aria-label="ככה מתכננים טיול היום, ומה SmarTravel עושה במקום">
+  <div class="pin">
+    <div class="glow" id="cglow"></div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="iphone app" data-k="0"><div class="scr"><div class="ui wa"><div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="bar"><span class="av"></span><div><b>טיול בודפשט 🇭🇺✈️</b><small>רוני, מיכל, דני ועוד 9</small></div></div>
+        <div class="msgs"><div class="m"><i style="color:#1F7AEC">רוני</i>מישהו בדק אם המרחצאות פתוחים בערב?<s>22:14</s></div><div class="m"><i style="color:#C2185B">מיכל</i>שלחתי לינק למעלה 👆<s>22:15</s></div><div class="m me">איזה לינק? יש פה 147 הודעות 😅<s>22:15</s></div><div class="m"><i style="color:#2E7D32">דני</i>אז מה סגרנו ליום שני??<s>22:31</s></div><div class="m"><i style="color:#1F7AEC">רוני</i>אמרתי כבר, הולכים לשוק<s>22:32</s></div><div class="m"><i style="color:#C2185B">מיכל</i>איזה שוק? יש שלושה 🙃<s>22:32</s></div></div>
+      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">147</span></div>
+
+      <div class="iphone app" data-k="1"><div class="scr"><div class="ui xl"><div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="rib"><img src="logo/excel.svg" alt="">מסלול_בודפשט_סופי_7.xlsx</div>
+        <div class="fx">fx  =SUM(D2:D9)  #REF!</div>
+        <table><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>יום</td><td>שעה</td><td>מה</td><td>₪</td></tr><tr><td>1</td><td>09:00</td><td>מצודה??</td><td></td></tr><tr><td>1</td><td class="y">???</td><td>מרחצאות</td><td class="r">לבדוק</td></tr><tr><td>2</td><td>10:00</td><td class="y">שוק (איזה?)</td><td></td></tr><tr><td>2</td><td></td><td>פרלמנט</td><td class="r">להזמין!!</td></tr><tr><td>3</td><td class="y">?</td><td>מה רונית אמרה</td><td></td></tr><tr><td>3</td><td></td><td></td><td class="r">#REF!</td></tr><tr><td>4</td><td></td><td class="y">טיסה חזור?</td><td></td></tr></table>
+        <div class="tabs"><span>גיליון1</span><span>סופי</span><span class="on">סופי_באמת</span></div>
+      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">7</span></div>
+
+      <div class="iphone app" data-k="2"><div class="scr"><div class="ui fb"><div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="top2"><b>facebook</b><img src="logo/facebook.svg" alt=""></div>
+        <div class="grp">טיולים באירופה: המלצות<small>קבוצה ציבורית · 212 אלף חברים</small></div>
+        <div class="post"><div class="who"><span></span><div>שירה<small>לפני 3 שעות</small></div></div><p>טסים לבודפשט עם הילדים בדצמבר. מה חובה לעשות? 🙏</p><div class="re"><span>👍 23</span><span>84 תגובות</span></div></div>
+        <div class="c"><b>אורי</b>רק לא בדצמבר, קפוא שם</div><div class="c"><b>טל</b>מרחצאות חובה!!</div><div class="c"><b>נטע</b>וותרו על המרחצאות, יקר ועמוס</div>
+      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">84</span></div>
+
+      <div class="iphone app" data-k="3"><div class="scr"><div class="ui ch"><div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="hd"><img src="logo/chrome.svg" alt=""><span>כרטיסיות</span><b>23</b></div>
+        <div class="tg"><div><p>10 דברים חובה בבודפשט</p><i style="background-image:url(../img/parliament-t.webp)"></i></div><div class="on"><p>בודפשט ב-4 ימים: המדריך</p><i style="background-image:url(../img/bridge-t.webp)"></i></div><div><p>מרחצאות: איזה הכי שווה?</p><i style="background-image:url(../img/baths-t.webp)"></i></div><div><p>איך מגיעים מהשדה לעיר</p><i style="background-image:url(../img/castle-t.webp)"></i></div><div><p>מסעדות זולות בבודפשט</p><i style="background-image:url(../img/langos-t.webp)"></i></div><div><p>מזג אוויר בדצמבר</p><i style="background-image:url(../img/heroes-t.webp)"></i></div></div>
+      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">23</span></div>
+
+      <div class="iphone app" data-k="4"><div class="scr"><div class="ui ig"><div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="hd"><img src="logo/instagram.svg" alt="">שמורים<small>38 פוסטים</small></div>
+        <div class="g"><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/langos-t.webp)"></i><i style="background-image:url(../img/margaret-t.webp)"></i><i style="background-image:url(../img/bridge-t.webp)"></i><i style="background-image:url(../img/finale-t.webp)"></i><i style="background-image:url(../img/hero-t.webp)"></i><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i></div>
+      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">38</span></div>
+
+      <div class="iphone one" id="oneApp"><div class="scr"><img src="img/q9.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+    </div>
+    <div class="ctext">
+      <div class="cl"><h2>ככה מתכננים טיול היום.</h2><p>שבועות של חיפושים, ועדיין לא ברור מה עושים ביום השני.</p></div>
+      <div class="cl"><h2>147 הודעות בקבוצה.</h2><p>23 כרטיסיות פתוחות, 84 תגובות בפייסבוק, וכל אחד ממליץ על משהו אחר.</p></div>
+      <div class="cl"><h2>ואקסל. גרסה 7.</h2><p>סופית. באמת. עד שמישהו שולח עוד לינק.</p></div>
+      <div class="cl last"><h2>או: <em>אפליקציה אחת.</em></h2><p>תשע שאלות, וכל הטיול מוכן. מה רואים, איפה אוכלים, איך מגיעים וכמה זה עולה. בעברית.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
   <div class="wrap">
     <div>
-      <h2>ככה מתכננים טיול היום.</h2>
-      <p class="lead">שבועות של חיפושים, עשרות המלצות סותרות וקובץ שאף אחד לא מעדכן. SmarTravel עושה את כל זה בשבילכם, בכמה דקות.</p>
-      <ul>
-        <li><img src="logo/chrome.svg" alt="">23 טאבים פתוחים <span>· בלוגים, ביקורות, מפות</span></li>
-        <li><img src="logo/whatsapp.svg" alt="">"מישהו היה בבודפשט?" <span>· 147 הודעות</span></li>
-        <li><img src="logo/facebook.svg" alt="">קבוצות טיולים <span>· כל אחד ממליץ אחרת</span></li>
-        <li><img src="logo/excel.svg" alt="">אקסל של המסלול <span>· גרסה 7, סופית באמת</span></li>
-      </ul>
+      <h2>דקה וחצי.<br>טיול שלם.</h2>
+      <p class="lead">צפו איך SmarTravel בונה שמונה ימים בבודפשט, מהשאלה הראשונה ועד הלילה האחרון על הדנובה.</p>
+      <ul><li><b>01</b>עונים על השאלון</li><li><b>02</b>מקבלים יום אחרי יום, שעה אחרי שעה</li><li><b>03</b>רואים כמה כל הטיול יעלה</li></ul>
+      <a class="btn" href="#join">גם אני רוצה כזה</a>
     </div>
-    <div class="mess" id="mess" aria-hidden="true">
-      <div class="win ig"><div class="h"><img src="logo/instagram.svg" alt="">שמרתם 38 פוסטים</div><div class="ph"></div></div>
-      <div class="win chrome"><div class="h"><img src="logo/chrome.svg" alt="">מה לעשות בבודפשט ב-4 ימים<span class="badge">23</span></div><div class="tabs"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="row"></div><div class="row" style="width:70%"></div><div class="row" style="width:85%"></div></div>
-      <div class="win wa"><div class="h"><img src="logo/whatsapp.svg" alt="">טיול בודפשט ✈️<span class="badge">147</span></div><div class="bub">מישהו יודע אם המרחצאות פתוחים בערב?</div><div class="bub o">תלוי באיזה 😅</div><div class="bub">אז מה סגרנו ליום שני?</div></div>
-      <div class="win fb"><div class="h"><img src="logo/facebook.svg" alt="">טיולים באירופה<span class="badge">12</span></div><div class="row"></div><div class="row" style="width:60%"></div><div class="row" style="width:80%"></div></div>
-      <div class="win xl"><div class="h"><img src="logo/excel.svg" alt="">מסלול_בודפשט_סופי_7.xlsx</div><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
-      <div class="answer"><div class="iphone"><div class="scr"><img src="img/q9.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div>
+    <div class="fstage">
+      <div class="iphone"><div class="scr"><video id="filmv" src="../film.mp4" poster="../img/poster.webp" muted playsinline loop preload="none" aria-label="סרטון: טיול של שמונה ימים בבודפשט נבנה באפליקציה"></video></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><button class="snd" id="snd" type="button">🔊 עם סאונד</button></div>
     </div>
   </div>
 </section>
@@ -272,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="pin wrap">
     <div class="copy">
       <h2>9 שאלות. טיול שלם.</h2>
-      <p class="intro">אלה המסכים האמיתיים של האפליקציה. גללו ועברו את השאלון איתנו.</p>
+      <p class="intro">אלה המסכים האמיתיים מהאפליקציה. גללו, וענו איתנו.</p>
       <ol class="slist" id="slist"></ol>
     </div>
     <div class="stage"><span class="glow"></span>
@@ -286,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div id="map" aria-label="מפת המסלול בבודפשט"></div>
     <div class="map-veil"></div>
     <div class="map-side">
-      <div><h2>יום שלם, על המפה.</h2><p class="lead">כל עצירה בשעה שלה, עם הדרך מאחת לשנייה. גללו ועברו איתנו יום בבודפשט.</p></div>
+      <div><h2>יום אחד בבודפשט. כל שעה מתוכננת.</h2><p class="lead">מהמצודה בבוקר ועד שייט על הדנובה בלילה. כל עצירה בשעה שלה, וכמה זמן לוקח להגיע לבאה.</p></div>
       <div class="daybar" id="daybar"></div>
       <div class="stopcard" id="cards"></div>
     </div>
@@ -370,7 +463,7 @@ cards.innerHTML = STOPS.map((s) => `<article><figure><img src="../img/${s.img}-t
 daybar.innerHTML = STOPS.map(() => '<span><i></i></span>').join('');
 const cardEls = [...cards.children], fills = [...daybar.querySelectorAll('i')];
 
-const stepsSec = document.getElementById('steps'), daySec = document.getElementById('day'), mess = document.getElementById('mess');
+const stepsSec = document.getElementById('steps'), daySec = document.getElementById('day');
 let lastStep = -1, lastStop = -1;
 function frame() {
   // Questionnaire: continuous, no jumps. Each screen fades and slides by the exact scroll fraction.
@@ -391,8 +484,46 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 addEventListener('resize', frame); frame();
 
 // The mess calms into the app once it is half in view.
-const calm = new IntersectionObserver(([e]) => { if (e.isIntersecting) setTimeout(() => mess.classList.add('calm'), 900); }, { threshold: .6 });
-calm.observe(mess);
+// Chaos to one. Each phone: [x, y] as a share of half the screen, z depth, turn, tilt.
+const chaos = document.getElementById('chaos'), oneApp = document.getElementById('oneApp'), cglow = document.getElementById('cglow');
+const apps = [...document.querySelectorAll('.scene .app')], lines = [...document.querySelectorAll('.ctext .cl')];
+const BASE = [[-.44, -.06, 60, 16, -5], [.86, -.14, -160, -26, 6], [0, -.26, -460, 4, 3], [.42, .02, 120, -14, -3], [-.88, .06, -300, 28, 8]];
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let chaosOn = false, lastLine = -1;
+function chaosFrame(now) {
+  const p = progressOf(chaos), W = innerWidth, H = innerHeight, sx = Math.min(W, 1400) / 2, sy = H / 2, narrow = W < 700;
+  const time = reduce ? 0 : now / 1000, merge = ease(clamp((p - .58) / .2, 0, 1));
+  apps.forEach((el, k) => {
+    const [bx, by, bz, ry, rz] = BASE[k];
+    const enter = ease(clamp((p - k * .035) / .16, 0, 1));
+    const fx = narrow ? .78 : 1, fl = Math.sin(time * .8 + k * 1.7);
+    let x = bx * sx * fx * (1 + (1 - enter) * 1.6), y = by * sy * (narrow ? 1.3 : 1) * (1 + (1 - enter) * 1.6) + fl * 8, z = bz - (1 - enter) * 2200;
+    let ryy = ry * (1 + (1 - enter)) + fl * 3, rzz = rz + fl * 1.5;
+    x *= 1 - merge; y = y * (1 - merge) + merge * 0; z = z * (1 - merge) - merge * 900; ryy *= 1 - merge; rzz *= 1 - merge;
+    el.style.opacity = enter * (1 - merge);
+    el.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${ryy}deg) rotateZ(${rzz}deg)`;
+  });
+  const a = ease(clamp((p - .64) / .22, 0, 1)), fo = Math.sin(time * .9);
+  oneApp.style.opacity = a;
+  oneApp.style.transform = `translate(-50%,-50%) translate3d(0,${(1 - a) * 120 + fo * 6}px,${(1 - a) * -1400}px) rotateY(${(1 - a) * -70 + fo * 4}deg) rotateX(${fo * 2}deg)`;
+  cglow.style.opacity = a;
+  const li = p < .2 ? 0 : p < .36 ? 1 : p < .54 ? 2 : p > .68 ? 3 : -1;
+  if (li !== lastLine) { lastLine = li; lines.forEach((e, i) => e.classList.toggle('on', i === li)); }
+}
+function chaosLoop(now) { if (!chaosOn) return; chaosFrame(now); requestAnimationFrame(chaosLoop); }
+const chaosWatch = new IntersectionObserver(([e]) => { chaosOn = e.isIntersecting; if (chaosOn) requestAnimationFrame(chaosLoop); });
+chaosWatch.observe(chaos); chaosFrame(0);
+
+// The film plays, muted, while it is on screen.
+const filmv = document.getElementById('filmv'), snd = document.getElementById('snd');
+const filmWatch = new IntersectionObserver(([e]) => { if (e.isIntersecting) filmv.play().catch(() => {}); else filmv.pause(); }, { threshold: .4 });
+filmWatch.observe(filmv);
+snd.addEventListener('click', () => { if (filmv.muted) { filmv.muted = false; filmv.currentTime = 0; filmv.play().catch(() => {}); snd.textContent = '🔇 בלי סאונד'; } else { filmv.muted = true; snd.textContent = '🔊 עם סאונד'; } });
+
+// Hero phones follow the pointer a little.
+const duo = document.querySelector('.duo');
+if (!reduce && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5; duo.style.transform = `rotateY(${mx * 10}deg) rotateX(${-my * 8}deg)`; }, { passive: true });
+
 
 // Waiting list: one row in SmarTravel's database (insert only; the public key cannot read it).
 const WAITLIST = 'https://kkfrihjgoagjlsnjxohb.supabase.co/rest/v1/waitlist_signups', PUBLIC_KEY = 'sb_publishable_dk9E2Wu1Sjce33g_GhP9Cw_9ZaGvUSn';
