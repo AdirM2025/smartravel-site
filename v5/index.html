@@ -113,21 +113,20 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .chaos{position:relative;height:460svh;background:radial-gradient(120% 80% at 50% 40%,#1A2740 0%,#0B111D 70%);color:#fff}
 .chaos .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%;transform-style:preserve-3d}
-.scene .lockph{--w:clamp(200px,16vw,250px);position:absolute;top:44%;left:50%;margin:0;will-change:transform}
+.scene .lockph{--w:clamp(240px,19vw,300px);position:absolute;top:44%;left:50%;margin:0;will-change:transform}
 .chaos .glow{position:absolute;left:50%;top:40%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,53,0,.5),rgba(255,53,0,0) 65%);opacity:0;pointer-events:none}
-.nt{position:absolute;top:44%;left:50%;width:min(330px,86vw);display:flex;gap:12px;align-items:flex-start;padding:12px 14px 13px;border-radius:22px;background:rgba(247,247,249,.95);color:#111;font-family:var(--text);text-align:start;box-shadow:0 30px 60px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.6);opacity:0;will-change:transform,opacity}
-.nt .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.nt .ic img{width:28px;height:28px}
-.nt .ic.me{background:none;box-shadow:none}.nt .ic.me img{width:40px;height:40px;border-radius:10px}
-.nt .tx{flex:1}
-.nt .t{display:flex;justify-content:space-between;gap:8px;font:700 15px/1.3 var(--text)}
-.nt .t small{flex:none;font-weight:500;font-size:13px;color:#6B7280}
-.nt p{margin-top:1px;font-size:15px;line-height:1.35;color:#1F2937}
-.nt p b{font-weight:700}
+.lock .nt{position:absolute;top:43%;inset-inline:3.5cqw;display:flex;gap:2.8cqw;align-items:flex-start;padding:3cqw 3.4cqw;border-radius:5.5cqw;background:rgba(255,255,255,.84);color:#111;font-family:var(--text);text-align:start;opacity:0;will-change:transform,opacity;transform-origin:50% 0}
+.lock .nt .ic{flex:none;width:9.5cqw;height:9.5cqw;border-radius:2.3cqw;background:#fff;display:grid;place-items:center}
+.lock .nt .ic img{width:7cqw;height:7cqw}
+.lock .nt .tx{flex:1}
+.lock .nt .t{display:flex;justify-content:space-between;gap:2cqw;font:700 3.9cqw/1.25 var(--text)}
+.lock .nt .t small{flex:none;font-weight:500;color:#555}
+.lock .nt p{font-size:3.7cqw;line-height:1.3;color:#1F2937}
+.lock .nt p b{font-weight:700}
 .lock{position:absolute;inset:0;z-index:1;container-type:size;direction:rtl;text-align:center;color:#fff;font-family:var(--text);background:radial-gradient(70% 45% at 25% 18%,#FF6A3D 0%,rgba(255,106,61,0) 70%),radial-gradient(70% 45% at 85% 75%,#5B47E0 0%,rgba(91,71,224,0) 70%),linear-gradient(180deg,#22325A,#0B111D);will-change:transform}
-.lock .d{padding-top:23cqw;font:600 5.4cqw var(--text);opacity:.92}
+.lock .d{padding-top:20cqw;font:600 5.4cqw var(--text);opacity:.92}
 .lock .tm{font:600 25cqw/1 var(--display);letter-spacing:-.01em;margin-top:1cqw}
-.lock .sn{position:absolute;top:47%;inset-inline:4cqw;display:flex;gap:3cqw;align-items:flex-start;padding:3.6cqw;border-radius:6cqw;background:rgba(255,255,255,.82);color:#111;text-align:start;opacity:0;box-shadow:0 0 0 0 rgba(255,53,0,0)}
+.lock .sn{position:absolute;top:43%;inset-inline:4cqw;display:flex;gap:3cqw;align-items:flex-start;padding:3.6cqw;border-radius:6cqw;background:rgba(255,255,255,.82);color:#111;text-align:start;opacity:0;box-shadow:0 0 0 0 rgba(255,53,0,0)}
 .lock .sn img{flex:none;width:11cqw;height:11cqw;border-radius:2.6cqw;object-fit:cover}
 .lock .sn .t{display:flex;justify-content:space-between;font:700 4.3cqw/1.25 var(--text)}
 .lock .sn .t small{font-weight:500;color:#555}
@@ -141,7 +140,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .ctext h2{font-size:clamp(34px,5vw,72px);font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .ctext p{margin:12px auto 0;max-width:34em;font-size:clamp(17px,1.5vw,21px);color:#C9D0DB;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .ctext .cl.last em{font-style:normal;color:#FF6A3D}
-@media (max-width:700px){.scene .lockph{--w:min(54vw,230px);top:40%}.nt{top:40%;width:80vw;padding:10px 12px;border-radius:20px}.nt .t,.nt p{font-size:14px}}
+@media (max-width:700px){.scene .lockph{--w:min(76vw,330px);top:41%}}
 /* The film inside an iPhone */
 .film{background:var(--bg);padding-block:clamp(60px,7vw,110px);overflow:hidden}
 .film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
@@ -237,60 +236,18 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .sport h2{font-size:clamp(34px,4vw,58px)}
 .sport .head p{font-size:19px;color:#C4CAD3}
 .sport .shots figcaption{color:#C4CAD3}.sport .shots figcaption b{color:#fff}
-.tools{padding-block:clamp(70px,8vw,120px)}
-.tools .thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.tools{padding-block:clamp(70px,8vw,120px) 0;overflow:hidden}
+.tools .thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
 .tools h2{font-size:clamp(34px,4vw,58px)}
 .tools .thead p{font-size:19px;color:var(--ink-2)}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;perspective:1400px}
-.tile{--c:#333;position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(14,23,38,.35);overflow:hidden;opacity:0;transform:translateY(70px) rotateX(18deg);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-.tile.in{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.tile.live{transition:transform .25s ease-out;transition-delay:0s}
-.tile header{display:flex;align-items:center;gap:12px}
-.tile header .ico{flex:none;width:42px;height:42px;border-radius:13px;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 -8px 14px rgba(0,0,0,.14)}
-.tile header svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tile header b{display:block;font:700 18px/1.2 var(--display)}
-.tile header small{display:block;font-size:14px;color:var(--ink-3)}
-.tile .big{font:800 clamp(40px,4vw,56px)/1 var(--display);letter-spacing:-.02em}
-.tile .sub{font-size:15px;color:var(--ink-2)}
-.tile button{font:700 15px var(--text);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
-.t-phr{grid-column:span 2}
-.t-phr .phr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 20px;border-radius:18px;background:#EEF8F7}
-.t-phr .he{font:700 22px/1.3 var(--display)}
-.t-phr .en{font:600 20px/1.3 var(--text);color:#0F766E;text-align:left}
-.t-phr .row{display:flex;gap:10px}
-.t-phr .say{background:var(--c);color:#fff}.t-phr .nx{background:var(--sunk);color:var(--ink)}
-.t-fx .cv{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--sunk)}
-.t-fx input{width:100%;border:0;background:none;font:800 30px var(--display);color:var(--ink);text-align:left;outline:none}
-.t-fx .cv span{font:800 26px var(--display);color:var(--ink-3)}
-.t-fx output{font:800 clamp(34px,3.4vw,46px)/1 var(--display);color:#A16207}
-.t-pack,.t-bud{grid-row:span 2}
-.t-pack ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.t-pack li button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sunk);color:var(--ink);text-align:start;font-weight:600}
-.t-pack li button i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #C9C4BC;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;transition:.2s}
-.t-pack li button[aria-pressed=true] i{background:var(--c);border-color:var(--c)}
-.t-pack li button[aria-pressed=true] span{text-decoration:line-through;color:var(--ink-3)}
-.t-pack .bar{height:8px;border-radius:9px;background:var(--sunk);overflow:hidden}.t-pack .bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .3s}
-.t-wx{background:linear-gradient(160deg,#4A9BE8,#2563EB);color:#fff;border:0}
-.t-wx header small,.t-wx .sub{color:rgba(255,255,255,.85)}.t-wx header .ico{background:rgba(255,255,255,.22)}
-.t-bud .ring{align-self:center;width:min(180px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) 0 58%,var(--sunk) 0);position:relative}
-.t-bud .ring::before{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
-.t-bud .ring div{position:relative;text-align:center;font:800 26px/1.1 var(--display)}.t-bud .ring small{display:block;font:500 14px var(--text);color:var(--ink-3)}
-.t-bud dl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:15px}
-.t-bud dt i{display:block;width:10px;height:10px;border-radius:50%}
-.t-bud dd:last-child,.t-bud dd.v{font-weight:700}
-.t-bud .note{font-size:13px;color:var(--ink-3)}
-.t-sos .big{color:#DC2626}
-.t-sport{background:#0F3D2E;color:#fff;border:0}
-.t-sport header small{color:rgba(255,255,255,.75)}
-.t-sport .m{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.t-sport .m b{font:800 22px/1.2 var(--display)}.t-sport .m span{color:rgba(255,255,255,.8);font-size:15px}
-.t-sport a{align-self:flex-start;font:700 15px var(--text);text-decoration:none;background:#fff;color:#0F3D2E;border-radius:12px;padding:10px 16px}
-.t-sim .bars{display:flex;align-items:flex-end;gap:5px;height:40px}.t-sim .bars i{width:10px;border-radius:3px;background:var(--c)}
-.tools .more{margin-top:26px;font-size:17px;color:var(--ink-2);text-align:center;max-width:52em;margin-inline:auto}
-.tools .more b{color:var(--ink)}
-@media (max-width:980px){.sport .head,.tools .thead{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.t-phr,.t-fx,.t-sport{grid-column:span 2}.t-pack,.t-bud{grid-row:auto}.tile{padding:18px}}
-@media (max-width:480px){.t-pack,.t-bud{grid-column:span 2}}
-@media (prefers-reduced-motion:reduce){.tile{transform:none;transition:opacity .3s}}
+.wall{position:relative;height:clamp(560px,64vw,900px);perspective:1800px;perspective-origin:50% 30%;margin-top:clamp(10px,2vw,30px);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wall::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.plane{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,40px);transform:translate(-50%,-50%) rotateX(32deg) rotateZ(-9deg);transform-style:preserve-3d}
+.wrow{display:flex;gap:clamp(16px,2vw,30px);will-change:transform}
+.wrow figure{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wrow .iphone{--w:clamp(130px,12.5vw,200px);box-shadow:0 40px 60px -30px rgba(14,23,38,.55)}
+.wrow figcaption{font:700 clamp(13px,1.1vw,16px) var(--text);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;box-shadow:0 6px 16px -10px rgba(14,23,38,.35);white-space:nowrap}
+@media (max-width:980px){.sport .head,.tools .thead{grid-template-columns:minmax(0,1fr)}}
 /* Join */
 .end{position:relative;color:#fff;overflow:hidden}
 .end>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -379,10 +336,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="scene" id="scene" aria-hidden="true">
       <div class="iphone lockph thick" id="lockPhone"><div class="scr"><img src="img/day.jpg" alt="">
         <div class="lock" id="lock"><div class="d">יום שלישי, 8 בדצמבר</div><div class="tm">9:41</div>
-          <div class="sn" id="stNote"><img src="../img/icon.png" alt=""><div><div class="t">SmarTravel<small>עכשיו</small></div><p><b>הטיול ללונדון מוכן ✈️</b><br>4 ימים, שעה אחרי שעה. כולל צ׳לסי נגד ארסנל בשבת.</p></div></div>
-          <span class="fl"></span><span class="cm"></span><span class="hb"></span></div>
-      </div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>רוני:</b> מישהו בדק אם יש משחק של צ׳לסי בשבת?</p></div></div>
+          <div class="sn" id="stNote"><img src="../img/icon.png" alt=""><div><div class="t">SmarTravel<small>עכשיו</small></div><p><b>הטיול ללונדון מוכן ✈️</b><br>4 ימים, שעה אחרי שעה: מה רואים, איפה אוכלים ואיך מגיעים.</p></div></div>
+                <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>רוני:</b> מישהו בדק אם המוזיאונים פתוחים בשבת?</p></div></div>
       <div class="nt"><span class="ic"><img src="logo/facebook.svg" alt=""></span><div class="tx"><div class="t">Facebook<small>עכשיו</small></div><p>שירה ועוד 83 הגיבו לפוסט שלך: ״מה חובה בלונדון בארבעה ימים?״</p></div></div>
       <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>מיכל:</b> שלחתי לינק למעלה 👆</p></div></div>
       <div class="nt"><span class="ic"><img src="logo/excel.svg" alt=""></span><div class="tx"><div class="t">Excel<small>עכשיו</small></div><p>דני ערך את הקובץ ״מסלול לונדון סופי 7״</p></div></div>
@@ -390,6 +345,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>דני:</b> אז מה סגרנו ליום שני??</p></div></div>
       <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">אמא<small>עכשיו</small></div><p>קחו מטריה!! ☔</p></div></div>
       <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b id="cnt">147</b> הודעות חדשות</p></div></div>
+          <span class="fl"></span><span class="cm"></span><span class="hb"></span></div>
+      </div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
     </div>
     <div class="ctext">
       <div class="cl"><h2>ככה מתכננים טיול היום.</h2><p>שבועות של חיפושים, ועדיין לא ברור מה עושים ביום השני.</p></div>
@@ -460,34 +417,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <section class="tools" id="tools">
-  <div class="wrap">
-    <div class="thead"><h2>ועוד 20 כלים לטיול.<br>באותה אפליקציה.</h2><p>הנה כמה מהם, על הטיול ללונדון. אפשר ללחוץ ולנסות.</p></div>
-    <div class="bento" id="bento">
-      <article class="tile t-phr" style="--c:#1AA39A"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>שיחון</b><small>משפטים שימושיים בשפת היעד</small></div></header>
-        <div class="phr"><p class="he" id="phrHe">איפה התחנה הקרובה?</p><p class="en" id="phrEn" dir="ltr" lang="en">Where is the nearest station?</p></div>
-        <div class="row"><button class="say" id="say" type="button">🔊 השמיעו</button><button class="nx" id="phrNext" type="button">משפט אחר</button></div></article>
-      <article class="tile t-fx" style="--c:#CA8A04"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span><div><b>ממיר מטבע</b><small>לפי השער של היום</small></div></header>
-        <label class="cv"><input id="gbp" type="number" inputmode="decimal" value="50" min="0" dir="ltr" aria-label="סכום בליש״ט"><span>£</span></label>
-        <output id="ils" dir="ltr">₪ …</output><span class="sub" id="fxd">טוען את השער…</span></article>
-      <article class="tile t-wx" style="--c:#3B9BE8"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg></span><div><b>מזג אוויר</b><small>לונדון, באמצע מרץ</small></div></header>
-        <div class="big">12°</div><span class="sub">בלילה 5°, וגשם קל מדי פעם. מטריה במזוודה.</span></article>
-      <article class="tile t-pack" style="--c:#A16207"><header><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></span><div><b>מה לארוז</b><small id="packN">2 מתוך 5</small></div></header>
-        <div class="bar"><i id="packBar"></i></div>
-        <ul id="pack"><li><button type="button" aria-pressed="true"><i>✓</i><span>דרכון</span></button></li><li><button type="button" aria-pressed="true"><i>✓</i><span>מתאם לשקע בריטי</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>מטריה</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>נעליים נוחות להליכה</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>כרטיסים למשחק</span></button></li></ul></article>
-      <article class="tile t-bud" style="--c:#22A35A"><header><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h5"/></svg></span><div><b>תקציב</b><small>מעקב הוצאות ויעד תקציבי</small></div></header>
-        <div class="ring"><div>₪3,480<small>מתוך ₪6,000</small></div></div>
-        <dl><dt><i style="background:#22A35A"></i></dt><dd>לינה</dd><dd class="v">₪2,214</dd><dt><i style="background:#86D19E"></i></dt><dd>אוכל</dd><dd class="v">₪840</dd><dt><i style="background:#C7EBD2"></i></dt><dd>כרטיסים</dd><dd class="v">₪426</dd></dl>
-        <span class="note">המספרים לדוגמה.</span></article>
-      <article class="tile t-sos" style="--c:#DC2626"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg></span><div><b>ביטחון בחו״ל</b><small>התרעות ומספרי חירום</small></div></header>
-        <div class="big" dir="ltr">999</div><span class="sub">מספר החירום בבריטניה. והתרעות מסע מעודכנות למדינה.</span></article>
-      <article class="tile t-sport" style="--c:#0F8A5F"><header><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><div><b>אירועי ספורט</b><small>משחקים בתאריכים שלכם</small></div></header>
-        <div class="m"><b>צ׳לסי נגד ארסנל</b><span>שבת, 13 במרץ · סטמפורד ברידג׳</span></div><a href="#sport">+ למסלול</a></article>
-      <article class="tile t-sim" style="--c:#0EA5B7"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><rect x="9.5" y="11" width="6" height="6" rx="1"/></svg></span><div><b>eSIM</b><small>גלישה סלולרית</small></div></header>
-        <div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i></div><span class="sub">גלישה מהרגע שנוחתים, בלי להחליף סים.</span></article>
-      <article class="tile t-syn" style="--c:#5B3FD0"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 13.5H4.2zM12 21L4.2 7.5h15.6z"/></svg></span><div><b>בית כנסת קרוב</b><small>וגם בית חב״ד</small></div></header>
-        <span class="sub">בתי כנסת ובתי חב״ד ליד המקום שבו אתם נמצאים, עם שעות התפילה.</span></article>
+  <div class="wrap thead"><h2>ועוד 20 כלים לטיול.<br>באותה אפליקציה.</h2><p>כל מסך כאן צולם מהאפליקציה עצמה, על הטיול ללונדון. מהתקציב ועד מה לארוז.</p></div>
+  <div class="wall" aria-label="מסכי הכלים באפליקציה">
+    <div class="plane">
+      <div class="wrow" data-dir="1"><figure><div class="iphone"><div class="scr"><img src="img/more.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>כל הכלים</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-budget.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>תקציב</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-phrasebook.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>שיחון</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-currency.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ממיר מטבע</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-weather.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>מזג אוויר</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-packing.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>מה לארוז</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/more.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>כל הכלים</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-budget.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>תקציב</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-phrasebook.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>שיחון</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-currency.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ממיר מטבע</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-weather.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>מזג אוויר</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-packing.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>מה לארוז</figcaption></figure></div>
+      <div class="wrow" data-dir="-1"><figure><div class="iphone"><div class="scr"><img src="img/t-esim.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>eSIM</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-safety-abroad.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ביטחון בחו״ל</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-travel-insurance.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ביטוח נסיעות</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-tax-free.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>החזר מע״מ</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-airport-transfer.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>הסעה משדה התעופה</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-esim.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>eSIM</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-safety-abroad.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ביטחון בחו״ל</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-travel-insurance.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>ביטוח נסיעות</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-tax-free.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>החזר מע״מ</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-airport-transfer.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>הסעה משדה התעופה</figcaption></figure></div>
+      <div class="wrow" data-dir="1"><figure><div class="iphone"><div class="scr"><img src="img/t-car-rental.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>השכרת רכב</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-entry-forms.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>טפסי כניסה</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-booking-confirmations.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>אישורי הזמנה</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-trip-photos.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>תמונות מהטיול</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/sport-teams.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>אירועי ספורט</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-car-rental.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>השכרת רכב</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-entry-forms.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>טפסי כניסה</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-booking-confirmations.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>אישורי הזמנה</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/t-trip-photos.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>תמונות מהטיול</figcaption></figure><figure><div class="iphone"><div class="scr"><img src="img/sport-teams.jpg" alt="" loading="lazy"></div><span class="island"></span></div><figcaption>אירועי ספורט</figcaption></figure></div>
     </div>
-    <p class="more"><b>ועוד:</b> מדריך יעד, מסעדות ואטרקציות, אירועים ומופעים, מדריך שדה התעופה, טפסי כניסה, אישורי הזמנה, השכרת רכב, הסעה משדה התעופה, החזר מע״מ, ביטוח נסיעות ותמונות מהטיול.</p>
   </div>
 </section>
 
@@ -581,27 +517,22 @@ addEventListener('resize', frame); frame();
 
 // Chaos to one: notifications fly in around the phone, are pulled into it, SmarTravel's remains, the phone unlocks.
 const chaos = document.getElementById('chaos'), lockPh = document.getElementById('lockPhone'), lockEl = document.getElementById('lock'), stNote = document.getElementById('stNote'), cnt = document.getElementById('cnt'), cglow = document.getElementById('cglow');
-const notes = [...document.querySelectorAll('.nt')], lines = [...document.querySelectorAll('.ctext .cl')];
-// Wide screens: [x, y] as a share of half the screen, z depth, tilt.
-const POS = [[-.58, -.5, 120, -3], [.6, -.36, 40, 4], [-.66, -.02, -80, 2], [.64, .1, 160, -4], [-.34, .3, 240, 3], [.4, -.62, -220, -2], [.36, .36, 90, -3], [-.2, -.7, -280, 2]];
+const notes = [...document.querySelectorAll('.lock .nt')], lines = [...document.querySelectorAll('.ctext .cl')];
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let chaosOn = false, lastLine = -1, lastCount = -1;
 function chaosFrame(now) {
   const p = progressOf(chaos), W = innerWidth, H = innerHeight, narrow = W < 700, sx = Math.min(W, 1400) / 2, sy = H / 2;
   const time = reduce ? 0 : now / 1000, phoneY = 0;
-  const arrived = notes.map((_, k) => ease(clamp((p - .03 - k * .055) / .08, 0, 1)));
+  // Like the lock screen: the newest on top, the rest pushed down; past four, the oldest fade.
+  const arrived = notes.map((_, k) => ease(clamp((p - .03 - k * .055) / .07, 0, 1)));
+  const m = ease(clamp((p - .5) / .08, 0, 1));
   notes.forEach((el, k) => {
-    const e = arrived[k], m = ease(clamp((p - .5 - k * .012) / .1, 0, 1));
-    // Narrow screens: a list like the lock screen's, the newest on top; past four, the oldest fade back.
-    const later = arrived.slice(k + 1).reduce((t, v) => t + v, 0);
-    const [bx, by, bz, rz] = narrow ? [0, 0, 150 - later * 22, 0] : POS[k];
-    const fl = Math.sin(time * .8 + k * 1.3);
-    let x = bx * sx, y = (narrow ? -sy * .66 + 40 + later * 86 : by * sy + fl * 5) + (1 - e) * (narrow ? -60 : 140), z = bz - (1 - e) * (narrow ? 300 : 900);
-    const fade = narrow ? 1 - clamp(later - 3, 0, 1) : 1;
-    x *= 1 - m; y = y * (1 - m) + m * phoneY; z = z * (1 - m) - m * 300;
-    el.style.opacity = (e * (1 - m) * fade).toFixed(3);
-    el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${((1 - e) * 30).toFixed(1)}deg) rotateZ(${(rz * (1 - m) + fl * .6).toFixed(2)}deg) scale(${(1 - m * .8).toFixed(3)})`;
+    const e = arrived[k], later = arrived.slice(k + 1).reduce((t, v) => t + v, 0);
+    el.style.opacity = (e * (1 - clamp(later - 3.2, 0, 1)) * (1 - m)).toFixed(3);
+    el.style.transform = `translateY(${(later * 21 - (1 - e) * 8 - m * 30).toFixed(2)}cqw) scale(${(.92 + .08 * e - later * .015).toFixed(3)})`;
   });
+  // A small buzz as each one lands.
+  const buzz = arrived.reduce((t, v) => t + (v > 0 && v < 1 ? Math.sin(v * Math.PI * 6) * (1 - v) : 0), 0);
   const c = Math.round(12 + 135 * clamp((p - .03) / .42, 0, 1));
   if (c !== lastCount) { lastCount = c; cnt.textContent = c; }
   const n = ease(clamp((p - .6) / .08, 0, 1)), u = ease(clamp((p - .76) / .1, 0, 1)), fo = Math.sin(time * .9);
@@ -610,7 +541,7 @@ function chaosFrame(now) {
   stNote.style.boxShadow = `0 0 ${(40 * n * (1 - u)).toFixed(0)}px rgba(255,90,40,${(.8 * n).toFixed(2)})`;
   lockEl.style.transform = `translateY(${(-u * 100).toFixed(2)}%)`;
   cglow.style.opacity = n.toFixed(3);
-  lockPh.style.transform = `translate(-50%,-50%) translate3d(0,${(fo * 6).toFixed(1)}px,0) rotateY(${(-14 + n * 10 + fo * 3).toFixed(2)}deg) rotateX(${(8 - n * 5 + fo * 1.5).toFixed(2)}deg) rotateZ(${(2 - n * 2).toFixed(2)}deg) scale(${(1 + u * .06).toFixed(3)})`;
+  lockPh.style.transform = `translate(-50%,-50%) translate3d(0,${(fo * 6).toFixed(1)}px,0) rotateY(${(-14 + n * 10 + fo * 3).toFixed(2)}deg) rotateX(${(8 - n * 5 + fo * 1.5).toFixed(2)}deg) rotateZ(${(2 - n * 2 + buzz * 2.5).toFixed(2)}deg) scale(${(1 + u * .06).toFixed(3)})`;
   const li = p < .17 ? 0 : p < .32 ? 1 : p < .48 ? 2 : p > .62 ? 3 : -1;
   if (li !== lastLine) { lastLine = li; lines.forEach((e, i) => e.classList.toggle('on', i === li)); }
 }
@@ -629,30 +560,14 @@ const duo = document.querySelector('.trio');
 if (!reduce && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5; duo.style.setProperty('--mx', mx.toFixed(3)); duo.style.setProperty('--my', my.toFixed(3)); }, { passive: true });
 
 
-// Tools: the tiles rise in, tilt under the pointer, and three of them work.
-const tiles = [...document.querySelectorAll('.tile')];
-tiles.forEach((t, i) => t.style.setProperty('--d', (i % 4) * .08 + 's'));
-const tileWatch = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); setTimeout(() => e.target.classList.add('live'), 1200); tileWatch.unobserve(e.target); } }), { threshold: .2 });
-tiles.forEach((t) => tileWatch.observe(t));
-if (!reduce && matchMedia('(pointer:fine)').matches) tiles.forEach((t) => {
-  t.addEventListener('pointermove', (e) => { const r = t.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); t.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg'); });
-  t.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
-});
-const PHR = [['איפה התחנה הקרובה?', 'Where is the nearest station?'], ['אפשר לקבל את החשבון, בבקשה?', 'Could we have the bill, please?'], ['שולחן לארבעה, בבקשה.', 'A table for four, please.'], ['כמה זה עולה?', 'How much is this?'], ['יש לכם מנה צמחונית?', 'Do you have a vegetarian dish?']];
-let phi = 0;
-const phrHe = document.getElementById('phrHe'), phrEn = document.getElementById('phrEn'), sayB = document.getElementById('say');
-document.getElementById('phrNext').addEventListener('click', () => { phi = (phi + 1) % PHR.length; [phrHe.textContent, phrEn.textContent] = PHR[phi]; });
-if ('speechSynthesis' in window) sayB.addEventListener('click', () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(PHR[phi][1]); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.speak(u); }); else sayB.hidden = true;
-// Today's rate: the European Central Bank's, free, no key.
-const gbp = document.getElementById('gbp'), ils = document.getElementById('ils'), fxd = document.getElementById('fxd');
-let rate = 0;
-const showFx = () => { const v = parseFloat(gbp.value); ils.textContent = rate && v >= 0 ? '₪' + Math.round(v * rate).toLocaleString('he-IL') : '₪ …'; };
-gbp.addEventListener('input', showFx);
-fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=ILS').then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { rate = j.rates.ILS; const [y, mo, d] = j.date.split('-'); fxd.innerHTML = `השער היציג מ־${+d}.${+mo}: <bdi dir="ltr">£1 = ₪${rate.toFixed(2)}</bdi>`; showFx(); }).catch(() => { fxd.textContent = 'השער לא נטען כרגע.'; });
-const packBtns = [...document.querySelectorAll('#pack button')], packN = document.getElementById('packN'), packBar = document.getElementById('packBar');
-const showPack = () => { const k = packBtns.filter((b) => b.getAttribute('aria-pressed') === 'true').length; packN.textContent = k === packBtns.length ? 'הכול ארוז. טסים ✈️' : `${k} מתוך ${packBtns.length}`; packBar.style.width = k / packBtns.length * 100 + '%'; };
-packBtns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); showPack(); }));
-showPack();
+// Tools: three rows of the real screens on a tilted plane, sliding as the page scrolls.
+const toolsSec = document.getElementById('tools'), wrows = [...document.querySelectorAll('.wrow')];
+function wallFrame() {
+  const r = toolsSec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const q = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+  wrows.forEach((row, i) => { const span = row.scrollWidth / 2; row.style.transform = `translateX(${((+row.dataset.dir) * (q - .5) * span * .55 - (i === 1 ? span * .12 : 0)).toFixed(1)}px)`; });
+}
+addEventListener('scroll', () => requestAnimationFrame(wallFrame), { passive: true }); addEventListener('resize', wallFrame); wallFrame();
 
 // Waiting list: one row in SmarTravel's database (insert only; the public key cannot read it).
 const WAITLIST = 'https://kkfrihjgoagjlsnjxohb.supabase.co/rest/v1/waitlist_signups', PUBLIC_KEY = 'sb_publishable_dk9E2Wu1Sjce33g_GhP9Cw_9ZaGvUSn';
