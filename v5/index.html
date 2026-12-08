@@ -109,82 +109,39 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
   .dc{scroll-snap-align:start}
 }
 
-/* Chaos to one: five phones, each open on the old way of planning, fly in and merge into SmarTravel */
-.chaos{position:relative;height:520svh;background:radial-gradient(120% 80% at 50% 40%,#1A2740 0%,#0B111D 70%);color:#fff}
+/* Chaos to one: a phone flooded with planning notifications; they are pulled into it, one SmarTravel notification remains, the phone unlocks */
+.chaos{position:relative;height:460svh;background:radial-gradient(120% 80% at 50% 40%,#1A2740 0%,#0B111D 70%);color:#fff}
 .chaos .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%}
-.scene .iphone{position:absolute;top:42%;left:50%;margin:0;will-change:transform,opacity;transform-origin:50% 50%}
-.scene .app{--w:clamp(118px,15vw,215px)}
-.scene .one{--w:clamp(170px,19vw,265px);z-index:5}
-.scene .badge{position:absolute;z-index:4;top:calc(var(--w)*-.03);right:calc(var(--w)*-.05);min-width:calc(var(--w)*.17);height:calc(var(--w)*.17);padding-inline:calc(var(--w)*.04);border-radius:99px;background:#FF3B30;color:#fff;font:800 calc(var(--w)*.08)/calc(var(--w)*.17) var(--text);text-align:center;box-shadow:0 4px 12px rgba(255,59,48,.5);animation:pop 2.6s infinite}
-@keyframes pop{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.25)}86%{transform:scale(.95)}}
-.chaos .glow{position:absolute;left:50%;top:42%;width:60vmin;height:60vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,53,0,.45),rgba(255,53,0,0) 65%);opacity:0;pointer-events:none}
-.ctext{position:absolute;inset-inline:0;bottom:clamp(28px,6svh,70px);text-align:center;padding-inline:20px;pointer-events:none}
+.scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%;transform-style:preserve-3d}
+.scene .lockph{--w:clamp(200px,16vw,250px);position:absolute;top:44%;left:50%;margin:0;will-change:transform}
+.chaos .glow{position:absolute;left:50%;top:40%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,53,0,.5),rgba(255,53,0,0) 65%);opacity:0;pointer-events:none}
+.nt{position:absolute;top:44%;left:50%;width:min(330px,86vw);display:flex;gap:12px;align-items:flex-start;padding:12px 14px 13px;border-radius:22px;background:rgba(247,247,249,.95);color:#111;font-family:var(--text);text-align:start;box-shadow:0 30px 60px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.6);opacity:0;will-change:transform,opacity}
+.nt .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.nt .ic img{width:28px;height:28px}
+.nt .ic.me{background:none;box-shadow:none}.nt .ic.me img{width:40px;height:40px;border-radius:10px}
+.nt .tx{flex:1}
+.nt .t{display:flex;justify-content:space-between;gap:8px;font:700 15px/1.3 var(--text)}
+.nt .t small{flex:none;font-weight:500;font-size:13px;color:#6B7280}
+.nt p{margin-top:1px;font-size:15px;line-height:1.35;color:#1F2937}
+.nt p b{font-weight:700}
+.lock{position:absolute;inset:0;z-index:1;container-type:size;direction:rtl;text-align:center;color:#fff;font-family:var(--text);background:radial-gradient(70% 45% at 25% 18%,#FF6A3D 0%,rgba(255,106,61,0) 70%),radial-gradient(70% 45% at 85% 75%,#5B47E0 0%,rgba(91,71,224,0) 70%),linear-gradient(180deg,#22325A,#0B111D);will-change:transform}
+.lock .d{padding-top:23cqw;font:600 5.4cqw var(--text);opacity:.92}
+.lock .tm{font:600 25cqw/1 var(--display);letter-spacing:-.01em;margin-top:1cqw}
+.lock .sn{position:absolute;top:47%;inset-inline:4cqw;display:flex;gap:3cqw;align-items:flex-start;padding:3.6cqw;border-radius:6cqw;background:rgba(255,255,255,.82);color:#111;text-align:start;opacity:0;box-shadow:0 0 0 0 rgba(255,53,0,0)}
+.lock .sn img{flex:none;width:11cqw;height:11cqw;border-radius:2.6cqw;object-fit:cover}
+.lock .sn .t{display:flex;justify-content:space-between;font:700 4.3cqw/1.25 var(--text)}
+.lock .sn .t small{font-weight:500;color:#555}
+.lock .sn p{font-size:4.1cqw;line-height:1.3;margin-top:.6cqw}
+.lock .fl,.lock .cm{position:absolute;bottom:8%;width:13cqw;height:13cqw;border-radius:50%;background:rgba(0,0,0,.35)}
+.lock .fl{left:10%}.lock .cm{right:10%}
+.lock .hb{position:absolute;bottom:2.4%;left:50%;width:36%;height:1.4cqw;border-radius:9px;background:#fff;transform:translateX(-50%)}
+.ctext{position:absolute;inset-inline:0;bottom:clamp(24px,5svh,64px);text-align:center;padding-inline:20px;pointer-events:none}
 .ctext .cl{position:absolute;inset-inline:20px;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
 .ctext .cl.on{opacity:1;transform:none}
 .ctext h2{font-size:clamp(34px,5vw,72px);font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .ctext p{margin:12px auto 0;max-width:34em;font-size:clamp(17px,1.5vw,21px);color:#C9D0DB;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.ctext .cl.last h2{color:#fff}
 .ctext .cl.last em{font-style:normal;color:#FF6A3D}
-/* Screens of the five apps: drawn at the screen's own scale (cqw) */
-.ui{position:absolute;inset:0;container-type:size;font-family:var(--text);direction:rtl;overflow:hidden;font-size:4.6cqw;line-height:1.3;color:#111}
-.ui .sb{height:13cqw;display:flex;align-items:flex-end;justify-content:space-between;padding:0 8cqw 1.5cqw;font:700 4.4cqw var(--text)}
-.ui.wa{background:#EFE7DE}
-.wa .sb{background:#fff}
-.wa .bar{display:flex;align-items:center;gap:3cqw;padding:2cqw 4cqw 3cqw;background:#fff;border-bottom:1px solid #e3e3e3}
-.wa .av{width:10cqw;height:10cqw;border-radius:50%;background:url(../img/parliament-t.webp) center/cover}
-.wa .bar b{display:block;font-size:4.6cqw}.wa .bar small{font-size:3.4cqw;color:#667}
-.wa .msgs{padding:3cqw;display:flex;flex-direction:column;gap:2.2cqw}
-.wa .m{background:#fff;border-radius:3cqw;padding:1.8cqw 3cqw;max-width:80%;align-self:flex-start;font-size:4.1cqw;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.wa .m i{display:block;font-style:normal;font-weight:700;font-size:3.4cqw}
-.wa .m.me{align-self:flex-end;background:#D9FDD3}
-.wa .m s{display:block;text-decoration:none;font-size:2.8cqw;color:#889;text-align:left}
-.ui.xl{background:#fff}
-.xl .sb{background:#107C41;color:#fff}
-.xl .rib{background:#107C41;color:#fff;padding:1cqw 4cqw 3cqw;font:700 4cqw var(--text);display:flex;gap:2cqw;align-items:center}
-.xl .rib img{width:7cqw;height:7cqw;background:#fff;border-radius:1.5cqw;padding:.6cqw}
-.xl .fx{border-bottom:1px solid #ddd;padding:1.6cqw 3cqw;font:500 3.6cqw ui-monospace,monospace;color:#444;direction:ltr;text-align:left}
-.xl table{width:100%;border-collapse:collapse;font-size:3.5cqw;table-layout:fixed}
-.xl th{background:#F3F3F3;color:#555;font-weight:600;border:1px solid #DADADA;height:6cqw}
-.xl td{border:1px solid #E1E1E1;height:8.6cqw;padding:0 1.2cqw;white-space:nowrap;overflow:hidden}
-.xl td.r{background:#FFC7CE;color:#9C0006}.xl td.y{background:#FFEB9C;color:#7A5B00}
-.xl .tabs{position:absolute;bottom:0;inset-inline:0;display:flex;gap:1cqw;padding:2cqw 2cqw 6cqw;background:#F3F3F3;font-size:3.3cqw}
-.xl .tabs span{padding:1cqw 2.4cqw;background:#fff;border:1px solid #ddd}
-.xl .tabs span.on{color:#107C41;font-weight:700;border-bottom:2px solid #107C41}
-.ui.fb{background:#F0F2F5}
-.fb .sb{background:#fff}
-.fb .top2{background:#fff;padding:1cqw 4cqw 3cqw;display:flex;align-items:center;justify-content:space-between}
-.fb .top2 img{width:9cqw;height:9cqw}
-.fb .top2 b{font:800 6cqw var(--display);color:#0866FF;direction:ltr}
-.fb .grp{background:#fff;margin-top:1.5cqw;padding:3cqw 4cqw;font-weight:700;font-size:4.4cqw}
-.fb .grp small{display:block;font-weight:500;color:#65676B;font-size:3.4cqw}
-.fb .post{background:#fff;margin-top:1.5cqw;padding:3cqw 4cqw}
-.fb .who{display:flex;gap:2.4cqw;align-items:center;font-weight:700;font-size:4cqw}
-.fb .who span{width:8.5cqw;height:8.5cqw;border-radius:50%;background:#C9D6E8}
-.fb .who small{display:block;font-weight:500;color:#65676B;font-size:3.1cqw}
-.fb .post p{margin-top:2cqw;font-size:4.3cqw}
-.fb .re{display:flex;justify-content:space-between;color:#65676B;font-size:3.4cqw;margin-top:2.4cqw;padding-top:2cqw;border-top:1px solid #E4E6EB}
-.fb .c{margin:2cqw 4cqw 0;background:#E4E6EB;border-radius:4cqw;padding:1.8cqw 3cqw;font-size:3.8cqw;width:fit-content;max-width:85%}
-.fb .c b{display:block;font-size:3.4cqw}
-.ui.ch{background:#F1F3F4}
-.ch .sb{background:#fff}
-.ch .bar2{background:#fff;padding:1.5cqw 4cqw 3cqw;display:flex;align-items:center;gap:2.5cqw;border-bottom:1px solid #E3E5E8}
-.ch .bar2 img{width:7.5cqw;height:7.5cqw}
-.ch .bar2 span{flex:1;background:#F1F3F4;border-radius:99px;padding:2cqw 3.5cqw;font-size:3.8cqw;color:#5F6368}
-.ch .bar2 b{border:2px solid #3C4043;border-radius:1.8cqw;min-width:7cqw;text-align:center;font:800 3.6cqw/6cqw var(--text);color:#3C4043}
-.ch .tg{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:3.5cqw}
-.ch .tg div{background:#fff;border-radius:3.5cqw;overflow:hidden;box-shadow:0 1px 3px rgba(60,64,67,.25);font-size:3.3cqw;line-height:1.25}
-.ch .tg p{display:flex;gap:1.6cqw;align-items:center;padding:2cqw 2.4cqw;font-weight:600;color:#202124;white-space:nowrap;overflow:hidden}
-.ch .tg p::before{content:"";flex:none;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--f,#4285F4)}
-.ch .tg i{display:block;height:22cqw;background-size:cover;background-position:center}
-.ch .tg div.on{outline:2.5px solid #1A73E8;outline-offset:1px}
-.ui.ig{background:#fff}
-.ig .hd{display:flex;align-items:center;gap:2.4cqw;padding:2cqw 4cqw 3cqw;font-weight:800;font-size:5cqw}
-.ig .hd img{width:8cqw;height:8cqw}
-.ig .hd small{margin-inline-start:auto;font-weight:500;color:#737373;font-size:3.6cqw}
-.ig .g{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw}
-.ig .g i{aspect-ratio:1;background-size:cover;background-position:center;position:relative}
-.ig .g i::after{content:"";position:absolute;top:1.5cqw;left:1.5cqw;width:3cqw;height:3.6cqw;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+@media (max-width:700px){.scene .lockph{--w:min(54vw,230px);top:40%}.nt{top:40%;width:80vw;padding:10px 12px;border-radius:20px}.nt .t,.nt p{font-size:14px}}
 /* The film inside an iPhone */
 .film{background:var(--bg);padding-block:clamp(60px,7vw,110px);overflow:hidden}
 .film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
@@ -281,15 +238,59 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
 .sport .head p{font-size:19px;color:#C4CAD3}
 .sport .shots figcaption{color:#C4CAD3}.sport .shots figcaption b{color:#fff}
 .tools{padding-block:clamp(70px,8vw,120px)}
-.tools .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
-.stage2{display:grid;place-items:center;perspective:1600px}
-.stage2 .iphone{--w:min(300px,60vw);transform:rotateY(16deg) rotateZ(-2deg)}
+.tools .thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .tools h2{font-size:clamp(34px,4vw,58px)}
-.tools p.lead{margin-top:14px;font-size:19px;color:var(--ink-2)}
-.tl{list-style:none;margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-.tl li{display:flex;align-items:center;gap:10px;font:600 16px var(--text);padding:10px 16px 10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(14,23,38,.25)}
-.tl i{flex:none;width:12px;height:12px;border-radius:50%}
-@media (max-width:980px){.sport .head,.tools .wrap{grid-template-columns:minmax(0,1fr)}.stage2{order:2}}
+.tools .thead p{font-size:19px;color:var(--ink-2)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;perspective:1400px}
+.tile{--c:#333;position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(14,23,38,.35);overflow:hidden;opacity:0;transform:translateY(70px) rotateX(18deg);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.tile.in{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tile.live{transition:transform .25s ease-out;transition-delay:0s}
+.tile header{display:flex;align-items:center;gap:12px}
+.tile header .ico{flex:none;width:42px;height:42px;border-radius:13px;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 -8px 14px rgba(0,0,0,.14)}
+.tile header svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile header b{display:block;font:700 18px/1.2 var(--display)}
+.tile header small{display:block;font-size:14px;color:var(--ink-3)}
+.tile .big{font:800 clamp(40px,4vw,56px)/1 var(--display);letter-spacing:-.02em}
+.tile .sub{font-size:15px;color:var(--ink-2)}
+.tile button{font:700 15px var(--text);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.t-phr{grid-column:span 2}
+.t-phr .phr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 20px;border-radius:18px;background:#EEF8F7}
+.t-phr .he{font:700 22px/1.3 var(--display)}
+.t-phr .en{font:600 20px/1.3 var(--text);color:#0F766E;text-align:left}
+.t-phr .row{display:flex;gap:10px}
+.t-phr .say{background:var(--c);color:#fff}.t-phr .nx{background:var(--sunk);color:var(--ink)}
+.t-fx .cv{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--sunk)}
+.t-fx input{width:100%;border:0;background:none;font:800 30px var(--display);color:var(--ink);text-align:left;outline:none}
+.t-fx .cv span{font:800 26px var(--display);color:var(--ink-3)}
+.t-fx output{font:800 clamp(34px,3.4vw,46px)/1 var(--display);color:#A16207}
+.t-pack,.t-bud{grid-row:span 2}
+.t-pack ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.t-pack li button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sunk);color:var(--ink);text-align:start;font-weight:600}
+.t-pack li button i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #C9C4BC;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;transition:.2s}
+.t-pack li button[aria-pressed=true] i{background:var(--c);border-color:var(--c)}
+.t-pack li button[aria-pressed=true] span{text-decoration:line-through;color:var(--ink-3)}
+.t-pack .bar{height:8px;border-radius:9px;background:var(--sunk);overflow:hidden}.t-pack .bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .3s}
+.t-wx{background:linear-gradient(160deg,#4A9BE8,#2563EB);color:#fff;border:0}
+.t-wx header small,.t-wx .sub{color:rgba(255,255,255,.85)}.t-wx header .ico{background:rgba(255,255,255,.22)}
+.t-bud .ring{align-self:center;width:min(180px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) 0 58%,var(--sunk) 0);position:relative}
+.t-bud .ring::before{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
+.t-bud .ring div{position:relative;text-align:center;font:800 26px/1.1 var(--display)}.t-bud .ring small{display:block;font:500 14px var(--text);color:var(--ink-3)}
+.t-bud dl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:15px}
+.t-bud dt i{display:block;width:10px;height:10px;border-radius:50%}
+.t-bud dd:last-child,.t-bud dd.v{font-weight:700}
+.t-bud .note{font-size:13px;color:var(--ink-3)}
+.t-sos .big{color:#DC2626}
+.t-sport{background:#0F3D2E;color:#fff;border:0}
+.t-sport header small{color:rgba(255,255,255,.75)}
+.t-sport .m{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.t-sport .m b{font:800 22px/1.2 var(--display)}.t-sport .m span{color:rgba(255,255,255,.8);font-size:15px}
+.t-sport a{align-self:flex-start;font:700 15px var(--text);text-decoration:none;background:#fff;color:#0F3D2E;border-radius:12px;padding:10px 16px}
+.t-sim .bars{display:flex;align-items:flex-end;gap:5px;height:40px}.t-sim .bars i{width:10px;border-radius:3px;background:var(--c)}
+.tools .more{margin-top:26px;font-size:17px;color:var(--ink-2);text-align:center;max-width:52em;margin-inline:auto}
+.tools .more b{color:var(--ink)}
+@media (max-width:980px){.sport .head,.tools .thead{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.t-phr,.t-fx,.t-sport{grid-column:span 2}.t-pack,.t-bud{grid-row:auto}.tile{padding:18px}}
+@media (max-width:480px){.t-pack,.t-bud{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.tile{transform:none;transition:opacity .3s}}
 /* Join */
 .end{position:relative;color:#fff;overflow:hidden}
 .end>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -376,42 +377,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="pin">
     <div class="glow" id="cglow"></div>
     <div class="scene" id="scene" aria-hidden="true">
-      <div class="iphone app" data-k="0"><div class="scr"><div class="ui wa"><div class="sb"><span>9:41</span><span>●●●</span></div>
-        <div class="bar"><span class="av"></span><div><b>טיול בודפשט 🇭🇺✈️</b><small>רוני, מיכל, דני ועוד 9</small></div></div>
-        <div class="msgs"><div class="m"><i style="color:#1F7AEC">רוני</i>מישהו בדק אם המרחצאות פתוחים בערב?<s>22:14</s></div><div class="m"><i style="color:#C2185B">מיכל</i>שלחתי לינק למעלה 👆<s>22:15</s></div><div class="m me">איזה לינק? יש פה 147 הודעות 😅<s>22:15</s></div><div class="m"><i style="color:#2E7D32">דני</i>אז מה סגרנו ליום שני??<s>22:31</s></div><div class="m"><i style="color:#1F7AEC">רוני</i>אמרתי כבר, הולכים לשוק<s>22:32</s></div><div class="m"><i style="color:#C2185B">מיכל</i>איזה שוק? יש שלושה 🙃<s>22:32</s></div></div>
-      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">147</span></div>
-
-      <div class="iphone app" data-k="1"><div class="scr"><div class="ui xl"><div class="sb"><span>9:41</span><span>●●●</span></div>
-        <div class="rib"><img src="logo/excel.svg" alt="">מסלול_בודפשט_סופי_7.xlsx</div>
-        <div class="fx">fx  =SUM(D2:D9)  #REF!</div>
-        <table><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>יום</td><td>שעה</td><td>מה</td><td>₪</td></tr><tr><td>1</td><td>09:00</td><td>מצודה??</td><td></td></tr><tr><td>1</td><td class="y">???</td><td>מרחצאות</td><td class="r">לבדוק</td></tr><tr><td>2</td><td>10:00</td><td class="y">שוק (איזה?)</td><td></td></tr><tr><td>2</td><td></td><td>פרלמנט</td><td class="r">להזמין!!</td></tr><tr><td>3</td><td class="y">?</td><td>מה רונית אמרה</td><td></td></tr><tr><td>3</td><td></td><td></td><td class="r">#REF!</td></tr><tr><td>4</td><td></td><td class="y">טיסה חזור?</td><td></td></tr></table>
-        <div class="tabs"><span>גיליון1</span><span>סופי</span><span class="on">סופי_באמת</span></div>
-      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">7</span></div>
-
-      <div class="iphone app" data-k="2"><div class="scr"><div class="ui fb"><div class="sb"><span>9:41</span><span>●●●</span></div>
-        <div class="top2"><b>facebook</b><img src="logo/facebook.svg" alt=""></div>
-        <div class="grp">טיולים באירופה: המלצות<small>קבוצה ציבורית · 212 אלף חברים</small></div>
-        <div class="post"><div class="who"><span></span><div>שירה<small>לפני 3 שעות</small></div></div><p>טסים לבודפשט עם הילדים בדצמבר. מה חובה לעשות? 🙏</p><div class="re"><span>👍 23</span><span>84 תגובות</span></div></div>
-        <div class="c"><b>אורי</b>רק לא בדצמבר, קפוא שם</div><div class="c"><b>טל</b>מרחצאות חובה!!</div><div class="c"><b>נטע</b>וותרו על המרחצאות, יקר ועמוס</div>
-      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">84</span></div>
-
-      <div class="iphone app" data-k="3"><div class="scr"><div class="ui ch"><div class="sb"><span>9:41</span><span>●●●</span></div>
-        <div class="bar2"><img src="logo/chrome.svg" alt=""><span>בודפשט מה לעשות 4 ימים</span><b>23</b></div>
-        <div class="tg"><div><p style="--f:#EA4335">10 דברים חובה בבודפשט</p><i style="background-image:url(../img/parliament-t.webp)"></i></div><div class="on"><p style="--f:#34A853">בודפשט ב-4 ימים: המדריך</p><i style="background-image:url(../img/bridge-t.webp)"></i></div><div><p style="--f:#FBBC05">איזה מרחצאות הכי שווים?</p><i style="background-image:url(../img/baths-t.webp)"></i></div><div><p style="--f:#4285F4">איך מגיעים מהשדה לעיר</p><i style="background-image:url(../img/castle-t.webp)"></i></div><div><p style="--f:#A142F4">מסעדות זולות בבודפשט</p><i style="background-image:url(../img/langos-t.webp)"></i></div><div><p style="--f:#EA4335">מזג אוויר בדצמבר</p><i style="background-image:url(../img/heroes-t.webp)"></i></div></div>
-      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">23</span></div>
-
-      <div class="iphone app" data-k="4"><div class="scr"><div class="ui ig"><div class="sb"><span>9:41</span><span>●●●</span></div>
-        <div class="hd"><img src="logo/instagram.svg" alt="">שמורים<small>38 פוסטים</small></div>
-        <div class="g"><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/langos-t.webp)"></i><i style="background-image:url(../img/margaret-t.webp)"></i><i style="background-image:url(../img/bridge-t.webp)"></i><i style="background-image:url(../img/finale-t.webp)"></i><i style="background-image:url(../img/hero-t.webp)"></i><i style="background-image:url(../img/cruise-t.webp)"></i><i style="background-image:url(../img/heroes-t.webp)"></i><i style="background-image:url(../img/baths-t.webp)"></i><i style="background-image:url(../img/castle-t.webp)"></i><i style="background-image:url(../img/parliament-t.webp)"></i></div>
-      </div></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="badge">38</span></div>
-
-      <div class="iphone one thick" id="oneApp"><div class="scr"><img src="img/day.jpg" alt=""></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="iphone lockph thick" id="lockPhone"><div class="scr"><img src="img/day.jpg" alt="">
+        <div class="lock" id="lock"><div class="d">יום שלישי, 8 בדצמבר</div><div class="tm">9:41</div>
+          <div class="sn" id="stNote"><img src="../img/icon.png" alt=""><div><div class="t">SmarTravel<small>עכשיו</small></div><p><b>הטיול ללונדון מוכן ✈️</b><br>4 ימים, שעה אחרי שעה. כולל צ׳לסי נגד ארסנל בשבת.</p></div></div>
+          <span class="fl"></span><span class="cm"></span><span class="hb"></span></div>
+      </div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>רוני:</b> מישהו בדק אם יש משחק של צ׳לסי בשבת?</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/facebook.svg" alt=""></span><div class="tx"><div class="t">Facebook<small>עכשיו</small></div><p>שירה ועוד 83 הגיבו לפוסט שלך: ״מה חובה בלונדון בארבעה ימים?״</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>מיכל:</b> שלחתי לינק למעלה 👆</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/excel.svg" alt=""></span><div class="tx"><div class="t">Excel<small>עכשיו</small></div><p>דני ערך את הקובץ ״מסלול לונדון סופי 7״</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/instagram.svg" alt=""></span><div class="tx"><div class="t">Instagram<small>עכשיו</small></div><p>טל שלחה לך 5 סרטונים על לונדון</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b>דני:</b> אז מה סגרנו ליום שני??</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">אמא<small>עכשיו</small></div><p>קחו מטריה!! ☔</p></div></div>
+      <div class="nt"><span class="ic"><img src="logo/whatsapp.svg" alt=""></span><div class="tx"><div class="t">לונדון 🇬🇧<small>עכשיו</small></div><p><b id="cnt">147</b> הודעות חדשות</p></div></div>
     </div>
     <div class="ctext">
       <div class="cl"><h2>ככה מתכננים טיול היום.</h2><p>שבועות של חיפושים, ועדיין לא ברור מה עושים ביום השני.</p></div>
-      <div class="cl"><h2>147 הודעות בקבוצה.</h2><p>23 כרטיסיות פתוחות, 84 תגובות בפייסבוק, וכל אחד ממליץ על משהו אחר.</p></div>
+      <div class="cl"><h2>147 הודעות בקבוצה.</h2><p>84 תגובות בפייסבוק, 23 כרטיסיות פתוחות, וכל אחד ממליץ על משהו אחר.</p></div>
       <div class="cl"><h2>ואקסל. גרסה 7.</h2><p>סופית. באמת. עד שמישהו שולח עוד לינק.</p></div>
-      <div class="cl last"><h2>או: <em>אפליקציה אחת.</em></h2><p>תשע שאלות, וכל הטיול מוכן. מה רואים, איפה אוכלים, איך מגיעים וכמה זה עולה. בעברית.</p></div>
+      <div class="cl last"><h2>או: <em>התראה אחת.</em></h2><p>תשע שאלות, וכל הטיול מוכן. מה רואים, איפה אוכלים, איך מגיעים וכמה זה עולה. בעברית.</p></div>
     </div>
   </div>
 </section>
@@ -475,14 +459,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="tools">
+<section class="tools" id="tools">
   <div class="wrap">
-    <div class="stage2"><div class="iphone thick"><div class="scr"><img src="img/more.jpg" alt="" loading="lazy"></div><span class="island"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div>
-    <div>
-      <h2>ועוד 20 כלים,<br>באותה אפליקציה.</h2>
-      <p class="lead">כל מה שמחפשים לפני הטיול ובמהלכו, בלי לפתוח עוד אפליקציה.</p>
-      <ul class="tl"><li><i style="background:#22A35A"></i>תקציב</li><li><i style="background:#2F7BF5"></i>גלה מסעדות ואטרקציות</li><li><i style="background:#1AA39A"></i>שיחון בשפת היעד</li><li><i style="background:#8B5CF6"></i>אירועים ומופעים</li><li><i style="background:#0F8A5F"></i>אירועי ספורט</li><li><i style="background:#16A3C9"></i>מדריך שדה התעופה</li><li><i style="background:#F08A1C"></i>מדריך יעד</li><li><i style="background:#5B6475"></i>אישורי הזמנה</li><li><i style="background:#6366F1"></i>טפסי כניסה</li><li><i style="background:#E0457B"></i>תמונות מהטיול</li><li><i style="background:#334155"></i>השכרת רכב</li><li><i style="background:#E4572E"></i>הסעה משדה התעופה</li><li><i style="background:#C026D3"></i>החזר מע"מ</li><li><i style="background:#0EA5B7"></i>eSIM</li><li><i style="background:#5B3FD0"></i>בית כנסת קרוב</li><li><i style="background:#DC2626"></i>ביטחון בחו"ל</li><li><i style="background:#16A34A"></i>ביטוח נסיעות</li><li><i style="background:#CA8A04"></i>ממיר מטבע</li><li><i style="background:#3B9BE8"></i>מזג אוויר ביעד</li><li><i style="background:#A16207"></i>מה לארוז</li></ul>
+    <div class="thead"><h2>ועוד 20 כלים לטיול.<br>באותה אפליקציה.</h2><p>הנה כמה מהם, על הטיול ללונדון. אפשר ללחוץ ולנסות.</p></div>
+    <div class="bento" id="bento">
+      <article class="tile t-phr" style="--c:#1AA39A"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>שיחון</b><small>משפטים שימושיים בשפת היעד</small></div></header>
+        <div class="phr"><p class="he" id="phrHe">איפה התחנה הקרובה?</p><p class="en" id="phrEn" dir="ltr" lang="en">Where is the nearest station?</p></div>
+        <div class="row"><button class="say" id="say" type="button">🔊 השמיעו</button><button class="nx" id="phrNext" type="button">משפט אחר</button></div></article>
+      <article class="tile t-fx" style="--c:#CA8A04"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span><div><b>ממיר מטבע</b><small>לפי השער של היום</small></div></header>
+        <label class="cv"><input id="gbp" type="number" inputmode="decimal" value="50" min="0" dir="ltr" aria-label="סכום בליש״ט"><span>£</span></label>
+        <output id="ils" dir="ltr">₪ …</output><span class="sub" id="fxd">טוען את השער…</span></article>
+      <article class="tile t-wx" style="--c:#3B9BE8"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg></span><div><b>מזג אוויר</b><small>לונדון, באמצע מרץ</small></div></header>
+        <div class="big">12°</div><span class="sub">בלילה 5°, וגשם קל מדי פעם. מטריה במזוודה.</span></article>
+      <article class="tile t-pack" style="--c:#A16207"><header><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></span><div><b>מה לארוז</b><small id="packN">2 מתוך 5</small></div></header>
+        <div class="bar"><i id="packBar"></i></div>
+        <ul id="pack"><li><button type="button" aria-pressed="true"><i>✓</i><span>דרכון</span></button></li><li><button type="button" aria-pressed="true"><i>✓</i><span>מתאם לשקע בריטי</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>מטריה</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>נעליים נוחות להליכה</span></button></li><li><button type="button" aria-pressed="false"><i>✓</i><span>כרטיסים למשחק</span></button></li></ul></article>
+      <article class="tile t-bud" style="--c:#22A35A"><header><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h5"/></svg></span><div><b>תקציב</b><small>מעקב הוצאות ויעד תקציבי</small></div></header>
+        <div class="ring"><div>₪3,480<small>מתוך ₪6,000</small></div></div>
+        <dl><dt><i style="background:#22A35A"></i></dt><dd>לינה</dd><dd class="v">₪2,214</dd><dt><i style="background:#86D19E"></i></dt><dd>אוכל</dd><dd class="v">₪840</dd><dt><i style="background:#C7EBD2"></i></dt><dd>כרטיסים</dd><dd class="v">₪426</dd></dl>
+        <span class="note">המספרים לדוגמה.</span></article>
+      <article class="tile t-sos" style="--c:#DC2626"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg></span><div><b>ביטחון בחו״ל</b><small>התרעות ומספרי חירום</small></div></header>
+        <div class="big" dir="ltr">999</div><span class="sub">מספר החירום בבריטניה. והתרעות מסע מעודכנות למדינה.</span></article>
+      <article class="tile t-sport" style="--c:#0F8A5F"><header><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><div><b>אירועי ספורט</b><small>משחקים בתאריכים שלכם</small></div></header>
+        <div class="m"><b>צ׳לסי נגד ארסנל</b><span>שבת, 13 במרץ · סטמפורד ברידג׳</span></div><a href="#sport">+ למסלול</a></article>
+      <article class="tile t-sim" style="--c:#0EA5B7"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><rect x="9.5" y="11" width="6" height="6" rx="1"/></svg></span><div><b>eSIM</b><small>גלישה סלולרית</small></div></header>
+        <div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i></div><span class="sub">גלישה מהרגע שנוחתים, בלי להחליף סים.</span></article>
+      <article class="tile t-syn" style="--c:#5B3FD0"><header><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 13.5H4.2zM12 21L4.2 7.5h15.6z"/></svg></span><div><b>בית כנסת קרוב</b><small>וגם בית חב״ד</small></div></header>
+        <span class="sub">בתי כנסת ובתי חב״ד ליד המקום שבו אתם נמצאים, עם שעות התפילה.</span></article>
     </div>
+    <p class="more"><b>ועוד:</b> מדריך יעד, מסעדות ואטרקציות, אירועים ומופעים, מדריך שדה התעופה, טפסי כניסה, אישורי הזמנה, השכרת רכב, הסעה משדה התעופה, החזר מע״מ, ביטוח נסיעות ותמונות מהטיול.</p>
   </div>
 </section>
 
@@ -574,31 +579,39 @@ let queued = false;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } }, { passive: true });
 addEventListener('resize', frame); frame();
 
-// The mess calms into the app once it is half in view.
-// Chaos to one. Each phone: [x, y] as a share of half the screen, z depth, turn, tilt.
-const chaos = document.getElementById('chaos'), oneApp = document.getElementById('oneApp'), cglow = document.getElementById('cglow');
-const apps = [...document.querySelectorAll('.scene .app')], lines = [...document.querySelectorAll('.ctext .cl')];
-const BASE = [[-.44, -.06, 60, 16, -5], [.86, -.14, -160, -26, 6], [0, -.26, -460, 4, 3], [.42, .02, 120, -14, -3], [-.88, .06, -300, 28, 8]];
+// Chaos to one: notifications fly in around the phone, are pulled into it, SmarTravel's remains, the phone unlocks.
+const chaos = document.getElementById('chaos'), lockPh = document.getElementById('lockPhone'), lockEl = document.getElementById('lock'), stNote = document.getElementById('stNote'), cnt = document.getElementById('cnt'), cglow = document.getElementById('cglow');
+const notes = [...document.querySelectorAll('.nt')], lines = [...document.querySelectorAll('.ctext .cl')];
+// Wide screens: [x, y] as a share of half the screen, z depth, tilt.
+const POS = [[-.58, -.5, 120, -3], [.6, -.36, 40, 4], [-.66, -.02, -80, 2], [.64, .1, 160, -4], [-.34, .3, 240, 3], [.4, -.62, -220, -2], [.36, .36, 90, -3], [-.2, -.7, -280, 2]];
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-let chaosOn = false, lastLine = -1;
+let chaosOn = false, lastLine = -1, lastCount = -1;
 function chaosFrame(now) {
-  const cr = chaos.getBoundingClientRect(), q = clamp((innerHeight - cr.top) / cr.height, 0, 1), p = progressOf(chaos), W = innerWidth, H = innerHeight, sx = Math.min(W, 1400) / 2, sy = H / 2, narrow = W < 700;
-  const time = reduce ? 0 : now / 1000, merge = ease(clamp((p - .58) / .2, 0, 1));
-  apps.forEach((el, k) => {
-    const [bx, by, bz, ry, rz] = BASE[k];
-    const enter = ease(clamp((q - .02 - k * .025) / .17, 0, 1));
-    const fx = narrow ? .78 : 1, fl = Math.sin(time * .8 + k * 1.7);
-    let x = bx * sx * fx * (1 + (1 - enter) * 1.6), y = by * sy * (narrow ? 1.3 : 1) * (1 + (1 - enter) * 1.6) + fl * 8, z = bz - (1 - enter) * 2200;
-    let ryy = ry * (1 + (1 - enter)) + fl * 3, rzz = rz + fl * 1.5;
-    x *= 1 - merge; y = y * (1 - merge) + merge * 0; z = z * (1 - merge) - merge * 900; ryy *= 1 - merge; rzz *= 1 - merge;
-    el.style.opacity = enter * (1 - merge);
-    el.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${ryy}deg) rotateZ(${rzz}deg)`;
+  const p = progressOf(chaos), W = innerWidth, H = innerHeight, narrow = W < 700, sx = Math.min(W, 1400) / 2, sy = H / 2;
+  const time = reduce ? 0 : now / 1000, phoneY = 0;
+  const arrived = notes.map((_, k) => ease(clamp((p - .03 - k * .055) / .08, 0, 1)));
+  notes.forEach((el, k) => {
+    const e = arrived[k], m = ease(clamp((p - .5 - k * .012) / .1, 0, 1));
+    // Narrow screens: a list like the lock screen's, the newest on top; past four, the oldest fade back.
+    const later = arrived.slice(k + 1).reduce((t, v) => t + v, 0);
+    const [bx, by, bz, rz] = narrow ? [0, 0, 150 - later * 22, 0] : POS[k];
+    const fl = Math.sin(time * .8 + k * 1.3);
+    let x = bx * sx, y = (narrow ? -sy * .66 + 40 + later * 86 : by * sy + fl * 5) + (1 - e) * (narrow ? -60 : 140), z = bz - (1 - e) * (narrow ? 300 : 900);
+    const fade = narrow ? 1 - clamp(later - 3, 0, 1) : 1;
+    x *= 1 - m; y = y * (1 - m) + m * phoneY; z = z * (1 - m) - m * 300;
+    el.style.opacity = (e * (1 - m) * fade).toFixed(3);
+    el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${((1 - e) * 30).toFixed(1)}deg) rotateZ(${(rz * (1 - m) + fl * .6).toFixed(2)}deg) scale(${(1 - m * .8).toFixed(3)})`;
   });
-  const a = ease(clamp((p - .64) / .22, 0, 1)), fo = Math.sin(time * .9);
-  oneApp.style.opacity = a;
-  oneApp.style.transform = `translate(-50%,-50%) translate3d(0,${(1 - a) * 120 + fo * 6}px,${(1 - a) * -1400}px) rotateY(${(1 - a) * -70 + fo * 4}deg) rotateX(${fo * 2}deg)`;
-  cglow.style.opacity = a;
-  const li = p < .2 ? 0 : p < .36 ? 1 : p < .54 ? 2 : p > .68 ? 3 : -1;
+  const c = Math.round(12 + 135 * clamp((p - .03) / .42, 0, 1));
+  if (c !== lastCount) { lastCount = c; cnt.textContent = c; }
+  const n = ease(clamp((p - .6) / .08, 0, 1)), u = ease(clamp((p - .76) / .1, 0, 1)), fo = Math.sin(time * .9);
+  stNote.style.opacity = n.toFixed(3);
+  stNote.style.transform = `translateY(${((1 - n) * -40).toFixed(1)}%) scale(${(.9 + .1 * n).toFixed(3)})`;
+  stNote.style.boxShadow = `0 0 ${(40 * n * (1 - u)).toFixed(0)}px rgba(255,90,40,${(.8 * n).toFixed(2)})`;
+  lockEl.style.transform = `translateY(${(-u * 100).toFixed(2)}%)`;
+  cglow.style.opacity = n.toFixed(3);
+  lockPh.style.transform = `translate(-50%,-50%) translate3d(0,${(fo * 6).toFixed(1)}px,0) rotateY(${(-14 + n * 10 + fo * 3).toFixed(2)}deg) rotateX(${(8 - n * 5 + fo * 1.5).toFixed(2)}deg) rotateZ(${(2 - n * 2).toFixed(2)}deg) scale(${(1 + u * .06).toFixed(3)})`;
+  const li = p < .17 ? 0 : p < .32 ? 1 : p < .48 ? 2 : p > .62 ? 3 : -1;
   if (li !== lastLine) { lastLine = li; lines.forEach((e, i) => e.classList.toggle('on', i === li)); }
 }
 function chaosLoop(now) { if (!chaosOn) return; chaosFrame(now); requestAnimationFrame(chaosLoop); }
@@ -615,6 +628,31 @@ snd.addEventListener('click', () => { if (filmv.muted) { filmv.muted = false; fi
 const duo = document.querySelector('.trio');
 if (!reduce && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5; duo.style.setProperty('--mx', mx.toFixed(3)); duo.style.setProperty('--my', my.toFixed(3)); }, { passive: true });
 
+
+// Tools: the tiles rise in, tilt under the pointer, and three of them work.
+const tiles = [...document.querySelectorAll('.tile')];
+tiles.forEach((t, i) => t.style.setProperty('--d', (i % 4) * .08 + 's'));
+const tileWatch = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); setTimeout(() => e.target.classList.add('live'), 1200); tileWatch.unobserve(e.target); } }), { threshold: .2 });
+tiles.forEach((t) => tileWatch.observe(t));
+if (!reduce && matchMedia('(pointer:fine)').matches) tiles.forEach((t) => {
+  t.addEventListener('pointermove', (e) => { const r = t.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); t.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg'); });
+  t.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+});
+const PHR = [['איפה התחנה הקרובה?', 'Where is the nearest station?'], ['אפשר לקבל את החשבון, בבקשה?', 'Could we have the bill, please?'], ['שולחן לארבעה, בבקשה.', 'A table for four, please.'], ['כמה זה עולה?', 'How much is this?'], ['יש לכם מנה צמחונית?', 'Do you have a vegetarian dish?']];
+let phi = 0;
+const phrHe = document.getElementById('phrHe'), phrEn = document.getElementById('phrEn'), sayB = document.getElementById('say');
+document.getElementById('phrNext').addEventListener('click', () => { phi = (phi + 1) % PHR.length; [phrHe.textContent, phrEn.textContent] = PHR[phi]; });
+if ('speechSynthesis' in window) sayB.addEventListener('click', () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(PHR[phi][1]); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.speak(u); }); else sayB.hidden = true;
+// Today's rate: the European Central Bank's, free, no key.
+const gbp = document.getElementById('gbp'), ils = document.getElementById('ils'), fxd = document.getElementById('fxd');
+let rate = 0;
+const showFx = () => { const v = parseFloat(gbp.value); ils.textContent = rate && v >= 0 ? '₪' + Math.round(v * rate).toLocaleString('he-IL') : '₪ …'; };
+gbp.addEventListener('input', showFx);
+fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=ILS').then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { rate = j.rates.ILS; const [y, mo, d] = j.date.split('-'); fxd.innerHTML = `השער היציג מ־${+d}.${+mo}: <bdi dir="ltr">£1 = ₪${rate.toFixed(2)}</bdi>`; showFx(); }).catch(() => { fxd.textContent = 'השער לא נטען כרגע.'; });
+const packBtns = [...document.querySelectorAll('#pack button')], packN = document.getElementById('packN'), packBar = document.getElementById('packBar');
+const showPack = () => { const k = packBtns.filter((b) => b.getAttribute('aria-pressed') === 'true').length; packN.textContent = k === packBtns.length ? 'הכול ארוז. טסים ✈️' : `${k} מתוך ${packBtns.length}`; packBar.style.width = k / packBtns.length * 100 + '%'; };
+packBtns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); showPack(); }));
+showPack();
 
 // Waiting list: one row in SmarTravel's database (insert only; the public key cannot read it).
 const WAITLIST = 'https://kkfrihjgoagjlsnjxohb.supabase.co/rest/v1/waitlist_signups', PUBLIC_KEY = 'sb_publishable_dk9E2Wu1Sjce33g_GhP9Cw_9ZaGvUSn';
